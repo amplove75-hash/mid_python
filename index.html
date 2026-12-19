@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중학생 파이썬 교실</title>
+<meta name="claude:search" content="중학생 수업용 파이썬 튜토리얼 사이트로, 왼쪽 레슨 목차, 가운데 레슨 설명, 오른쪽 실습 에디터가 나란히 있어 읽으면서 바로 코드를 입력하고 실행합니다. 학생은 닉네임으로 들어와 진도와 자기만의 실습 예제를 저장하고 진도 코드로 선생님께 진도를 보내며, 비밀번호로 잠긴 선생님 화면에서 학생별 진도율을 보고 새 레슨을 추가할 수 있습니다. 예제는 복사할 수 없고, 영어 타자 연습 메뉴도 있습니다. W3Schools와 비슷한 파이썬 블루와 옐로 색의 온라인 코딩 교재입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1720);--ink:light-dark(#14212e,#e6edf3);--mute:light-dark(#566778,#9fb0c0);--soft:light-dark(#eef4fa,#16222e);--line:light-dark(#d5e0ea,#263646);--blue:light-dark(#306998,#244f73);--blue2:light-dark(#1f4c73,#173750);--link:light-dark(#306998,#8fc3ee);--yel:#ffd43b;--code:#1b2733;--ok:light-dark(#16804a,#4cc38a);--bad:light-dark(#c83a3a,#ff7b7b);--mono:"Nanum Gothic Coding",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+input,select{min-height:44px;padding:0 12px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.pri{background:var(--yel);border-color:#e6b800;color:#1d1d1d;font-weight:700}
+.danger{color:var(--bad);border-color:var(--bad)}
+pre,.scroll{overflow-x:auto}code,pre{font-family:var(--mono)}
+.nocopy{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.k{color:#ff9d5c}.s{color:#a8e07a}.c{color:#7f93a6;font-style:italic}.n{color:#ffd43b}.b{color:#6cc4ff}
+.pill{font-size:13px;padding:4px 10px;border-radius:20px;background:var(--soft);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.bad{color:var(--bad);border-color:var(--bad)}
+.done-mark{color:var(--ok);font-weight:700}
+.wrap{max-width:1240px;margin:auto;padding:32px 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#fff;text-decoration:none;margin-right:auto}
+.logo svg{flex:none}
+.top nav{display:flex;gap:2px;overflow-x:auto}
+.top nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:500}
+.top nav a:hover{background:var(--blue2)}
+.top nav a.on{background:var(--yel);color:#1d1d1d}
+#who{background:var(--blue2);color:#fff;border:1px solid #ffffff44;font-size:14px;min-height:40px;padding:0 12px;white-space:nowrap}
+#who small{opacity:.8;margin-left:6px}
+</style>
+<header class="top">
+  <a class="logo" href="#home">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M15.8 2c-6.9 0-6.5 3-6.5 3v3.1h6.6v1H6.7S2 8.6 2 15.6s4.1 6.8 4.1 6.8h2.5v-3.3s-.1-4.1 4-4.1h6.8s3.9.1 3.9-3.8V4.8S23.9 2 15.8 2zm-3.7 2.2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" fill="#ffd43b"/><path d="M16.2 30c6.9 0 6.5-3 6.5-3v-3.1h-6.6v-1h9.2s4.7.5 4.7-6.5-4.1-6.8-4.1-6.8h-2.5v3.3s.1 4.1-4 4.1h-6.8s-3.9-.1-3.9 3.8v6.4S8.1 30 16.2 30zm3.7-2.2a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z" fill="#fff"/></svg>
+    파이썬 교실
+  </a>
+  <nav>
+    <a href="#home" data-nav="home">홈</a>
+    <a href="#lesson-intro" data-nav="learn">파이썬 튜토리얼</a>
+    <a href="#lab" data-nav="lab">실습실</a>
+    <a href="#typing" data-nav="type">타자 연습</a>
+    <a href="#teacher" data-nav="teacher" id="navTeacher" hidden>선생님</a>
+  </nav>
+  <button id="who" title="닉네임 바꾸기">로그인</button>
+</header>
+
+<style>
+.sync{background:var(--yel);color:#1d1d1d;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;font-weight:500;text-align:center}
+.sync a{color:#1d1d1d;font-weight:800}
+.sync button{min-height:36px;background:transparent;border-color:#0004;color:#1d1d1d;font-size:14px}
+</style>
+<div class="sync" id="syncBar" role="status" hidden><span id="syncTxt"></span><a id="syncLink" href="#" hidden>진도 보내기 ›</a><button id="syncX">닫기</button></div>
+
+<!-- ============ LOGIN ============ -->
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:#0b1620cc;display:grid;place-items:center;padding:16px}
+.ov .box{background:var(--bg);border-radius:16px;max-width:460px;width:100%;padding:28px;box-shadow:0 24px 60px #0006}
+.ov h2{font-size:26px;font-weight:800}
+.ov p{color:var(--mute);margin-top:0}
+.ov form{display:flex;gap:8px;flex-wrap:wrap}
+.ov input{flex:1 1 200px}
+#lmsg{margin-top:12px}
+#lmsg .alt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#asTeacher{margin-top:16px;width:100%}
+</style>
+<div class="ov" id="login" hidden>
+  <div class="box">
+    <h2>닉네임으로 들어오세요</h2>
+    <p>선생님이 정한 규칙대로 입력하세요. 예) <b>2-15 민준</b>. 같은 닉네임으로 다시 들어오면 진도와 내 예제가 이어져요.</p>
+    <form id="lf"><input id="nick" maxlength="16" placeholder="닉네임" autocomplete="off" aria-label="닉네임"><button class="pri">시작하기</button></form>
+    <div id="lmsg"></div>
+    <button id="asTeacher" hidden>선생님 화면으로 가기</button>
+  </div>
+</div>
+
+<div class="ov" id="sendOv" hidden>
+  <div class="box">
+    <h2>진도 보내기</h2>
+    <p>아래 <b>진도 코드</b>를 복사해서 선생님이 알려준 곳(클래스룸, 패들렛, 메신저 등)에 붙여넣어 보내세요. 선생님이 코드를 넣으면 진도표에 내 진도가 나타나요.</p>
+    <textarea id="sendCode" readonly rows="3" style="width:100%;font:15px/1.5 var(--mono);padding:10px;word-break:break-all;resize:none" aria-label="진도 코드"></textarea>
+    <div class="btns"><button class="pri" id="sendCopy">코드 복사</button><button id="sendClose">닫기</button></div>
+    <p id="sendSum" style="margin:12px 0 0;font-size:14px"></p>
+  </div>
+</div>
+
+<!-- ============ HOME ============ -->
+<style>
+.hero{background:var(--blue);color:#fff;padding:48px 16px 56px}
+.hero .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:800}
+.hero p{font-size:17px;max-width:34em;color:#dce9f5}
+.hero .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hero .go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none}
+.hero .go a.y{background:var(--yel);color:#1d1d1d}
+.hero .go a.w{border:2px solid #fff;color:#fff}
+.win{background:var(--code);border-radius:14px;box-shadow:0 24px 60px #0005;overflow:hidden}
+.win .bar{display:flex;gap:7px;padding:12px 14px;background:#121c26}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win pre{margin:0;padding:18px 20px;color:#e6edf3;font-size:15px;line-height:1.7}
+.win .res{border-top:1px solid #2c3a48;padding:14px 20px;font-family:var(--mono);color:#cfe3f5;font-size:15px}
+.win .res b{color:var(--yel);font-weight:400}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.feat div{border-top:4px solid var(--yel);padding-top:14px}
+.feat h3{font-size:19px}
+.feat p{margin:0;color:var(--mute)}
+.units h2{font-size:28px;margin-top:8px}
+.unit{margin:26px 0 8px;font-weight:700;color:var(--link);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.cards a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--soft);font-weight:500}
+.cards a:hover{border-color:var(--blue)}
+.cards small{color:var(--mute);font-weight:400}
+.prog{display:flex;align-items:center;gap:12px;margin:8px 0 0;color:var(--mute);flex-wrap:wrap}
+.track{flex:1;max-width:320px;min-width:120px;height:10px;background:var(--soft);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:var(--ok);width:0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px 16px;text-align:center}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-home" class="view">
+  <section class="hero">
+    <div class="in">
+      <div>
+        <h1>읽으면서 바로 치고,<br>바로 실행하는 파이썬</h1>
+        <p>중학생 눈높이에 맞춘 25개 레슨으로 print()부터 가위바위보·성적표·계산기까지 만들어요. 왼쪽에서 설명을 읽고 오른쪽 실습창에 직접 입력해서 바로 실행해요.</p>
+        <div class="go">
+          <a class="y" href="#lesson-intro" id="goLearn">튜토리얼 시작하기</a>
+          <a class="w" href="#lab">내 실습장</a>
+          <a class="w" href="#typing">타자 연습</a>
+        </div>
+      </div>
+      <div class="win nocopy" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <pre id="heroCode"></pre>
+        <div class="res"><b>&gt;</b> 민준님, 3단을 시작합니다<br>3 x 1 = 3<br>3 x 2 = 6<br>3 x 3 = 9</div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="feat">
+      <div><h3>레슨과 실습이 나란히</h3><p>설명 옆에 실습창이 붙어 있어요. ‘직접 해보기’를 누르면 예제가 실습창 위에 뜨고, 보면서 직접 입력해요.</p></div>
+      <div><h3>손으로 입력해요</h3><p>예제는 복사·붙여넣기가 막혀 있어요. 오류가 나면 몇 번째 줄인지, 왜 그런지 한국어로 알려줘요.</p></div>
+      <div><h3>진도가 쌓여요</h3><p>닉네임으로 들어오면 읽은 레슨과 도전 과제, 내가 만든 예제가 저장되고 선생님이 진도를 확인해요.</p></div>
+    </div>
+  </div>
+  <div class="wrap units" style="padding-top:0">
+    <h2 id="homeTitle">배우는 내용</h2>
+    <div class="prog"><span>학습 진도</span><div class="track"><div class="fill" id="progFill"></div></div><span id="progTxt"></span><button class="pri" id="sendBtn" style="min-height:40px">진도 보내기</button></div>
+    <div id="homeUnits"></div>
+  </div>
+  <footer>예제 복사 차단과 실습창 붙여넣기 차단은 학생이 직접 타이핑하도록 돕는 장치예요.</footer>
+</main>
+
+<!-- ============ LESSON + PRACTICE ============ -->
+<style>
+.learn{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,46%);align-items:start}
+.learn.notoc{grid-template-columns:minmax(0,1fr) minmax(0,48%)}
+.learn.notoc .side{display:none}
+.side{border-right:1px solid var(--line);padding:12px 0 24px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;background:var(--soft)}
+.side .sh{display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 16px}
+.side .sh b{font-size:15px}
+.side .sh button{min-height:36px;padding:0 10px;font-size:13px}
+.side .sp{padding:8px 16px 4px;font-size:13px;color:var(--mute)}
+.side h4{margin:14px 16px 4px;font-size:13px;color:var(--mute);font-weight:700}
+.side a{display:flex;justify-content:space-between;gap:6px;padding:7px 16px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4}
+.side a:hover{background:var(--line)}
+.side a.on{background:var(--blue);color:#fff;font-weight:700}
+.side a.on .done-mark{color:var(--yel)}
+.side a .seen{color:var(--mute);font-size:12px}
+.side a em{font-style:normal;font-size:11px;color:var(--link);border:1px solid currentColor;border-radius:4px;padding:0 4px;align-self:center}
+.side a.on em{color:var(--yel)}
+.art{padding:24px clamp(16px,3vw,36px) 60px}
+.art h1{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:6px}
+.art .crumb{color:var(--mute);font-size:14px;margin-bottom:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.art .crumb button{min-height:34px;font-size:13px;padding:0 10px}
+.art h2{font-size:22px;margin-top:30px}
+.art p,.art li{max-width:68ch}
+.art code{background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:.93em}
+.ex{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:12px 14px;margin:14px 0}
+.ex.cur{border-left-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}
+.exh{font-weight:700;font-size:14px;margin-bottom:8px;color:var(--mute)}
+.ex pre,.ref pre,.snipview pre{background:var(--code);color:#e6edf3;padding:12px 14px;border-radius:8px;margin:0 0 10px;font-size:15px;line-height:1.6}
+.ex .inp{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.ex button{background:var(--blue);color:#fff;border:0;font-weight:700}
+.tip{background:light-dark(#fff8d6,#2d2810);border:1px solid light-dark(#f1d860,#5c4f17);border-radius:10px;padding:12px 16px;margin:14px 0}
+.chal{margin-top:36px;background:var(--blue);color:#fff;border-radius:14px;padding:20px 22px}
+.chal h2{margin:0 0 6px;font-size:21px}
+.chal code{background:#ffffff22;border-color:#ffffff44;color:#fff}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
+.prac{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;border-left:1px solid var(--line);background:light-dark(#f7fafd,#111c26);padding:14px 16px 24px}
+.sidetoggle{display:none}
+@media(max-width:1100px){.learn,.learn.notoc{grid-template-columns:200px minmax(0,1fr)}.learn.notoc .side{display:block}.prac{grid-column:2;position:static;height:auto;border-left:0;border-top:4px solid var(--yel)}.side .sh button{display:none}}
+@media(max-width:700px){.learn,.learn.notoc{grid-template-columns:minmax(0,1fr)}.prac{grid-column:1}.side,.learn.notoc .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:none}.side.open,.learn.notoc .side.open{display:block}.sidetoggle{display:block;width:100%;border-radius:0;border-width:0 0 1px;background:var(--soft);font-weight:700;text-align:left;padding:0 16px}}
+</style>
+<main id="v-learn" class="view" hidden>
+  <button class="sidetoggle" id="sideBtn" aria-expanded="false">☰ 레슨 목차</button>
+  <div class="learn" id="learn">
+    <aside class="side" id="side"></aside>
+    <article class="art" id="art"></article>
+    <section class="prac" id="lessonIde" aria-label="실습"></section>
+  </div>
+</main>
+
+<!-- ============ IDE (shared look) ============ -->
+<style>
+.idehead{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.idehead b{font-size:18px;margin-right:auto}
+.ref{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.ref pre{margin:0}
+.chalbox{background:var(--blue);color:#fff;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.chalbox code{background:#ffffff22;padding:1px 6px;border-radius:5px}
+.ed{display:flex;background:var(--code);border-radius:10px;overflow:hidden;border:2px solid transparent}
+.ed:focus-within{border-color:var(--yel)}
+.gut{padding:12px 8px 12px 10px;color:#5f7488;font:15px/1.65 var(--mono);text-align:right;user-select:none;white-space:pre;overflow:hidden}
+textarea.code{flex:1;min-height:260px;resize:vertical;border:0;border-radius:0;outline:0;background:transparent;color:#e6edf3;font:16px/1.65 var(--mono);padding:12px 12px 12px 6px;white-space:pre;overflow:auto;tab-size:4}
+textarea.code::placeholder{color:#5f7488}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ide label{display:block;font-weight:700;margin:12px 0 0}
+.ide label small{font-weight:400;color:var(--mute)}
+textarea.inputs{display:block;width:100%;margin-top:6px;font:16px/1.5 var(--mono);padding:8px 10px;background:var(--soft);resize:vertical}
+.outh{font-weight:700;margin:12px 0 6px}
+pre.out{background:#0b1218;color:#d8e6f2;min-height:140px;max-height:420px;overflow:auto;border-radius:10px;padding:12px 14px;margin:0;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+pre.out .e{color:#ff8f8f}pre.out .h{color:#ffd43b}pre.out .sys{color:#7f93a6}
+.verdict{margin-top:10px;border-radius:10px;font-weight:700}
+.verdict.ok{background:light-dark(#e3f6ea,#123322);color:var(--ok);padding:12px 14px}
+.verdict.no{background:light-dark(#fdeaea,#3a1717);color:var(--bad);padding:12px 14px}
+</style>
+
+<!-- ============ LAB (내 실습장) ============ -->
+<style>
+.lab{max-width:1300px;margin:auto;padding:20px 16px 40px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.snips{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;position:sticky;top:76px}
+.snips h2{font-size:18px;margin-bottom:4px}
+.snips p{font-size:13px;color:var(--mute);margin:0 0 10px}
+.snips .new{width:100%;margin-bottom:10px}
+.snips ul{list-style:none;margin:0;padding:0;max-height:60vh;overflow-y:auto}
+.snips li button{width:100%;text-align:left;border:0;background:transparent;border-radius:8px;display:flex;flex-direction:column;justify-content:center;padding:6px 10px;line-height:1.35}
+.snips li button small{color:var(--mute);font-size:12px}
+.snips li button.on{background:var(--blue);color:#fff}
+.snips li button.on small{color:#dce9f5}
+.snipbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.snipbar input{flex:1 1 220px;font-weight:700}
+.snipbar h1{font-size:24px;margin:0;flex:1 1 220px}
+@media(max-width:800px){.lab{grid-template-columns:minmax(0,1fr)}.snips{position:static}}
+</style>
+<main id="v-lab" class="view" hidden>
+  <div class="lab">
+    <aside class="snips">
+      <h2>내 실습 예제</h2>
+      <p>직접 예제를 만들어 저장하고, 언제든 다시 열어 고쳐 보세요.</p>
+      <button class="pri new" id="newSnip">＋ 새 예제 만들기</button>
+      <ul id="snipList"></ul>
+    </aside>
+    <section>
+      <div class="snipbar" id="snipBar"></div>
+      <div id="labIde"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ TYPING ============ -->
+<style>
+.ty{max-width:1000px;margin:auto;padding:28px 16px 48px}
+.ty h1{font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:4px}
+.ty>p{color:var(--mute);margin-top:0}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.lv button.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stats b{display:block;font-size:28px;line-height:1.2;font-family:var(--mono)}
+.stats span{font-size:13px;color:var(--mute)}
+.stage{background:var(--blue);border-radius:16px;padding:28px clamp(16px,4vw,36px);color:#fff}
+.target{font:clamp(22px,4vw,34px)/1.4 var(--mono);background:var(--code);border-radius:10px;padding:18px 20px;white-space:pre-wrap;word-break:break-all;min-height:1.4em}
+.target .g{color:#7ee2a4}.target .r{color:#ff8f8f;background:#ff5c5c33;text-decoration:underline}.target .cur{border-left:3px solid var(--yel);margin-left:-3px}.target .w{color:#c6d4e1}
+#tin{display:block;width:100%;margin-top:14px;font:clamp(20px,3.5vw,28px)/1.4 var(--mono);padding:12px 16px;border-radius:10px;border:2px solid #fff6;background:#fff;color:#14212e}
+.next{margin-top:14px;font:16px var(--mono);color:#cfe1f2;display:flex;gap:18px;flex-wrap:wrap}
+.next span:first-child{font-family:"Noto Sans KR";color:#a9c6e0}
+.bar2{height:8px;background:#ffffff33;border-radius:5px;margin-top:16px;overflow:hidden}.bar2 i{display:block;height:100%;width:0;background:var(--yel)}
+.warn{margin-top:10px;background:var(--yel);color:#1d1d1d;border-radius:8px;padding:8px 12px;font-weight:700}
+.result{margin-top:18px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px}
+.result h2{font-size:24px}
+.result .big{display:flex;gap:28px;flex-wrap:wrap;font-family:var(--mono)}
+.result .big b{font-size:40px;display:block;color:var(--link)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="v-type" class="view" hidden>
+  <div class="ty">
+    <h1>파이썬 영어 타자 연습</h1>
+    <p>코딩에 꼭 나오는 영어 키워드와 기호, 코드 한 줄을 연습해요. 한/영 키를 <b>영문</b>으로 두고, 다 쳤으면 <b>Enter</b>를 누르세요.</p>
+    <div class="lv" id="lv"></div>
+    <div class="stats">
+      <div><b id="sCpm">0</b><span>타수 (타/분)</span></div>
+      <div><b id="sAcc">100%</b><span>정확도</span></div>
+      <div><b id="sCnt">0/0</b><span>진행</span></div>
+      <div><b id="sBest">-</b><span>이 단계 최고 타수</span></div>
+    </div>
+    <div class="stage">
+      <div class="target nocopy" id="target"></div>
+      <input id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="타자 입력" placeholder="여기에 입력하고 Enter">
+      <div class="warn" id="imeWarn" hidden>한글이 입력되고 있어요. 한/영 키를 눌러 영문으로 바꿔 주세요.</div>
+      <div class="next nocopy" id="next"></div>
+      <div class="bar2"><i id="tbar"></i></div>
+    </div>
+    <div class="result" id="tres" hidden></div>
+  </div>
+</main>
+
+<!-- ============ TEACHER ============ -->
+<style>
+.tch h1{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:6px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:16px 0 20px;flex-wrap:wrap}
+.tabs button{border:0;border-radius:8px 8px 0 0;background:transparent;font-weight:700;color:var(--mute)}
+.tabs button.on{background:var(--blue);color:#fff}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpis div{border-top:4px solid var(--yel);background:var(--soft);border-radius:0 0 10px 10px;padding:12px 14px}
+.kpis b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.kpis span{color:var(--mute);font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input{flex:1 1 180px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+tbody tr.on{background:light-dark(#fff8d6,#2d2810)}
+.pbar{display:flex;align-items:center;gap:8px;min-width:130px}
+.pbar .track{max-width:none;flex:1}
+.pbar b{font-family:var(--mono);font-size:14px;min-width:3.2em;text-align:right}
+.detail{margin-top:20px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px}
+.detail h2{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--mute)}
+.chips span.s{color:var(--link);border-color:var(--link)}
+.chips span.d{background:var(--ok);border-color:var(--ok);color:#fff}
+.snipview{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.snipview h3{font-size:16px;margin:0 0 6px}
+.lesform{display:grid;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.lesform label{font-weight:700;display:grid;gap:6px}
+.lesform label small{font-weight:400;color:var(--mute)}
+.lesform .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lesform textarea{padding:10px 12px;font:15px/1.6 var(--mono);resize:vertical}
+.help{font-size:14px;color:var(--mute);background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+.help code{font-size:13px}
+.leslist{list-style:none;padding:0;margin:0}
+.leslist li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.leslist li span small{color:var(--mute);margin-left:8px}
+.pin{max-width:420px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}
+.pin p{margin:0 0 12px;font-weight:700}
+.pinrow{display:flex;gap:8px}
+.pinrow input{width:9em;font:28px/1 var(--mono);letter-spacing:.4em;text-align:center}
+.pinmsg{margin-top:10px;color:var(--bad);font-weight:700;min-height:1.4em}
+.import{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.import summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.import p{color:var(--mute);font-size:14px;margin:8px 0}
+.import textarea{width:100%;font:14px/1.5 var(--mono);padding:10px;resize:vertical;word-break:break-all}
+.preview{border:2px dashed var(--line);border-radius:12px;padding:4px 16px 16px;margin-top:8px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
+</style>
+<main id="v-teacher" class="view" hidden>
+  <div class="wrap tch">
+    <h1>선생님 화면</h1>
+    <div id="tchNote" class="note" hidden></div>
+    <form id="pinGate" class="pin" hidden>
+      <p id="pinLabel">선생님 비밀번호 4자리를 입력하세요.</p>
+      <div class="pinrow">
+        <input id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off" aria-label="선생님 비밀번호 4자리">
+        <button class="pri" id="pinBtn">들어가기</button>
+        <button type="button" id="pinCancel" hidden>취소</button>
+      </div>
+      <div id="pinMsg" class="pinmsg" role="alert"></div>
+    </form>
+    <div id="tchBody" hidden>
+    <div class="tabs"><button data-tab="prog" class="on">학생 진도</button><button data-tab="les">레슨 관리</button><span style="margin-left:auto;display:flex;gap:6px"><button type="button" id="pinChange" style="color:var(--ink)">비밀번호 바꾸기</button><button type="button" id="pinLock" style="color:var(--ink)">잠그기</button></span></div>
+    <section id="tp-prog">
+      <div class="kpis">
+        <div><b id="kN">0</b><span>학생 수</span></div>
+        <div><b id="kAvg">0%</b><span>평균 학습 진도</span></div>
+        <div><b id="kCh">0%</b><span>평균 도전 과제 완료</span></div>
+        <div><b id="kToday">0</b><span>오늘 공부한 학생</span></div>
+      </div>
+      <div class="tools">
+        <input id="tSearch" placeholder="닉네임 검색" aria-label="닉네임 검색">
+        <select id="tSort" aria-label="정렬"><option value="nick">닉네임순</option><option value="prog">진도율 높은순</option><option value="low">진도율 낮은순</option><option value="at">최근 활동순</option></select>
+        <button id="tCopy">표 복사</button>
+      </div>
+      <details class="import" id="impBox">
+        <summary>학생 진도 코드 넣기</summary>
+        <p>학생들이 보낸 진도 코드를 한꺼번에 붙여넣으세요. 다른 글자가 섞여 있어도 코드만 찾아서 넣어요. 같은 학생은 더 많이 한 쪽으로 합쳐져요.</p>
+        <textarea id="impText" rows="5" spellcheck="false" placeholder="PY1.… 코드들을 붙여넣으세요" aria-label="진도 코드 붙여넣기"></textarea>
+        <div class="btns"><button class="pri" id="impGo">진도표에 넣기</button><span id="impMsg" style="align-self:center;font-weight:700"></span></div>
+      </details>
+      <div class="scroll"><table class="stack"><thead><tr><th>닉네임</th><th>학습 진도</th><th>도전 과제</th><th>최근 레슨</th><th>마지막 활동</th><th>내 예제</th><th>타자 최고</th></tr></thead><tbody id="tBody"></tbody></table></div>
+      <div class="detail" id="tDetail" hidden></div>
+    </section>
+    <section id="tp-les" hidden>
+      <p>새 레슨을 원하는 단원·위치에 넣을 수 있어요. 넣은 레슨은 학생들 왼쪽 목차에 <b>바로</b> 나타나요.</p>
+      <ul class="leslist" id="lesList"></ul>
+      <button class="pri" id="lesNew" style="margin-top:14px">＋ 새 레슨 만들기</button>
+      <form class="lesform" id="lesForm" hidden>
+        <h2 id="lesFormT" style="margin:0">새 레슨</h2>
+        <label>레슨 제목<input id="fT" maxlength="40" required></label>
+        <div class="row">
+          <label>단원<select id="fU"></select></label>
+          <label id="fUNewL" hidden>새 단원 이름<input id="fUNew" maxlength="20"></label>
+          <label>넣을 위치<select id="fAfter"></select></label>
+        </div>
+        <label>본문
+          <textarea id="fSrc" rows="14" spellcheck="false"></textarea>
+        </label>
+        <div class="help">쓰는 법 — <code>## 소제목</code> · 빈 줄로 문단 나누기 · <code>- 목록</code> · <code>&gt; 팁 상자</code> · <code>`print`</code> 코드 글씨 · <code>**굵게**</code><br>예제 코드는 <code>```</code> 줄로 위아래를 감싸요(‘직접 해보기’ 버튼이 생겨요). 코드 바로 다음 줄에 <code>입력: 12, 8</code> 을 쓰면 입력값이 들어가요.</div>
+        <div class="row">
+          <label>도전 과제 문제 <small>(비우면 없음)</small><input id="fQ" maxlength="200"></label>
+          <label>정답 출력 <small>여러 줄은 / 로 구분</small><input id="fE" maxlength="200"></label>
+          <label>입력값 <small>쉼표로 구분</small><input id="fI" maxlength="200"></label>
+        </div>
+        <div class="btns"><button type="button" id="fPrev">미리보기</button><button class="pri">저장하기</button><button type="button" id="fCancel">취소</button></div>
+        <div class="preview art" id="fPreview" hidden></div>
+      </form>
+    </section>
+    </div>
+  </div>
+</main>
+
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14212e;color:#fff;padding:12px 18px;border-radius:10px;font-weight:500;z-index:60;box-shadow:0 8px 24px #0004;max-width:90vw" hidden></div>
+
+<script>
+{
+/* ================= 기본 레슨 ================= */
+const UNITS = ["시작하기","기초 문법","조건과 반복","여러 값 다루기","함수와 모듈","미니 프로젝트"];
+const BUILT = [
+{id:"intro",u:0,t:"파이썬 소개",b:[
+["p","파이썬(Python)은 1991년 귀도 반 로섬이 만든 프로그래밍 언어예요. 문법이 영어 문장처럼 간단해서 처음 코딩을 배울 때 가장 많이 쓰여요."],
+["p","유튜브, 인스타그램 같은 서비스, 인공지능(AI), 데이터 분석, 게임 만들기 등 정말 많은 곳에서 파이썬을 사용해요."],
+["h","첫 번째 프로그램"],
+["p","아래 코드는 화면에 <code>Hello, World!</code>를 출력해요. 새 언어를 배울 때 가장 먼저 해 보는 전통이에요."],
+["ex",`print("Hello, World!")`],
+["tip","예제는 <b>복사할 수 없어요.</b> ‘직접 해보기’를 누르면 오른쪽 실습창 위에 예제가 뜨고, 보면서 아래 칸에 직접 입력해요."],
+["h","실습창 사용법"],
+["ul",["오른쪽 검은 칸에 코드를 입력해요.","<b>▶ 실행</b> 버튼이나 <code>Ctrl + Enter</code>로 실행해요.","‘실행 결과’에서 결과를 확인해요. 오류가 나면 이유도 알려줘요."]]
+],ch:{q:"<code>안녕, 파이썬!</code> 을 출력해 보세요.",expect:"안녕, 파이썬!"}},
+{id:"print",u:1,t:"print() 출력하기",b:[
+["p","<code>print()</code>는 괄호 안의 내용을 화면에 보여 주는 <b>함수</b>예요. 글자(문자열)는 반드시 따옴표로 감싸야 하고, 숫자는 그대로 써요."],
+["ex",`print("나는 중학생입니다")
+print('작은따옴표도 돼요')
+print(100)
+print(3 + 4)`],
+["h","여러 값을 한 번에"],
+["p","쉼표(<code>,</code>)로 여러 값을 나열하면 사이에 빈칸 하나가 들어가요."],
+["ex",`print("나이:", 15)
+print("사과", "바나나", "포도")`],
+["h","sep 와 end"],
+["p","<code>sep</code>는 값 사이에 넣을 글자, <code>end</code>는 마지막에 붙일 글자예요. 원래 end는 줄바꿈이에요."],
+["ex",`print("2026", "12", "19", sep="-")
+print("줄바꿈 없이", end=" ")
+print("이어서 출력")`]
+],ch:{q:"print 한 번과 <code>sep</code>를 사용해 <code>1/2/3</code> 을 출력하세요.",expect:"1/2/3"}},
+{id:"comment",u:1,t:"주석",b:[
+["p","<code>#</code> 뒤에 쓴 내용은 컴퓨터가 무시해요. 코드에 메모를 남길 때 사용하고, 이것을 <b>주석</b>이라고 해요."],
+["ex",`# 이 줄은 실행되지 않아요
+print("주석 연습")  # 줄 끝에도 쓸 수 있어요
+# print("이 줄도 무시돼요")`],
+["tip","실행하고 싶지 않은 코드 앞에 <code>#</code>을 붙여 잠깐 막아 두는 것을 ‘주석 처리’라고 해요. 오류를 찾을 때 아주 유용해요."]
+],ch:{q:"주석을 한 줄 이상 쓰고, <code>주석 완료</code> 를 출력하세요.",expect:"주석 완료",need:"#"}},
+{id:"var",u:1,t:"변수",b:[
+["p","변수는 값을 담아 두는 <b>이름표 붙은 상자</b>예요. <code>=</code>는 ‘같다’가 아니라 ‘오른쪽 값을 왼쪽 상자에 넣는다’는 뜻이에요."],
+["ex",`name = "민준"
+age = 14
+print(name)
+print(age)`],
+["h","값 바꾸기"],
+["ex",`score = 70
+print(score)
+score = 95
+print(score)
+score = score + 5
+print(score)`],
+["h","변수 이름 규칙"],
+["ul",["영어, 숫자, 밑줄(<code>_</code>)을 사용해요.","숫자로 시작할 수 없어요. (<code>1st</code> ✗)","대문자와 소문자는 다른 이름이에요. (<code>Age</code> ≠ <code>age</code>)","<code>if</code>, <code>for</code> 같은 예약어는 쓸 수 없어요."]],
+["ex",`my_score = 90
+MyScore = 80
+print(my_score, MyScore)`]
+],ch:{q:"변수 <code>a</code>에 10, <code>b</code>에 20을 넣고, 두 변수를 더한 값을 출력하세요.",expect:"30"}},
+{id:"type",u:1,t:"자료형",b:[
+["p","데이터의 종류를 <b>자료형</b>이라고 해요. <code>type()</code>으로 확인할 수 있어요."],
+["ul",["<code>int</code> — 정수: 15, -3, 0","<code>float</code> — 실수: 3.14, 0.5","<code>str</code> — 문자열: \"안녕\", 'abc'","<code>bool</code> — 참/거짓: True, False"]],
+["ex",`print(type(15))
+print(type(3.14))
+print(type("안녕"))
+print(type(True))`],
+["h","자료형 바꾸기"],
+["ex",`a = "10"
+b = "20"
+print(a + b)
+print(int(a) + int(b))
+print(str(7) + "반")`],
+["tip","<code>\"10\"</code>은 글자이고 <code>10</code>은 숫자예요. 글자끼리 더하면 이어 붙여지고, 숫자끼리 더하면 계산돼요."]
+],ch:{q:"<code>x = \"5\"</code> 를 정수로 바꾼 뒤 3을 곱한 값을 출력하세요.",expect:"15"}},
+{id:"math",u:1,t:"숫자와 연산",b:[
+["ul",["<code>+</code> 더하기, <code>-</code> 빼기, <code>*</code> 곱하기, <code>/</code> 나누기","<code>//</code> 몫 (소수점 버림)","<code>%</code> 나머지","<code>**</code> 거듭제곱"]],
+["ex",`print(7 + 3)
+print(7 - 3)
+print(7 * 3)
+print(7 / 3)
+print(7 // 3)
+print(7 % 3)
+print(2 ** 10)`],
+["h","몫과 나머지 활용하기"],
+["ex",`total = 135  # 분
+hours = total // 60
+minutes = total % 60
+print(hours, "시간", minutes, "분")`],
+["h","복합 대입 연산자"],
+["p","<code>coin += 5</code>는 <code>coin = coin + 5</code>를 줄여 쓴 거예요."],
+["ex",`coin = 10
+coin += 5
+coin *= 2
+print(coin)`]
+],ch:{q:"1000원으로 300원짜리 사탕을 최대 몇 개 살 수 있고 거스름돈은 얼마인지 <code>print(개수, 거스름돈)</code> 형태로 출력하세요.",expect:"3 100"}},
+{id:"str",u:1,t:"문자열",b:[
+["p","문자열의 글자에는 0부터 시작하는 번호(인덱스)가 붙어요. 음수 번호는 뒤에서부터 세요."],
+["ex",`word = "Python"
+print(len(word))
+print(word[0])
+print(word[-1])
+print(word[0:3])`],
+["h","문자열 연산"],
+["ex",`print("하하" * 3)
+print("파이" + "썬")
+print("py" in "python")`],
+["h","문자열 메서드"],
+["ex",`s = "Hello Python"
+print(s.upper())
+print(s.lower())
+print(s.replace("Hello", "Hi"))
+print(s.split())`],
+["h","f-문자열"],
+["p","따옴표 앞에 <code>f</code>를 붙이면 <code>{ }</code> 안에 변수를 바로 넣을 수 있어요."],
+["ex",`name = "지아"
+age = 15
+print(f"{name}는 {age}살입니다.")`]
+],ch:{q:"변수 <code>city</code>에 <code>\"seoul\"</code>을 넣고, 모두 대문자로 바꿔 출력하세요.",expect:"SEOUL"}},
+{id:"input",u:1,t:"input() 입력받기",b:[
+["p","<code>input()</code>은 사용자에게 값을 입력받아요. 입력받은 값은 <b>항상 문자열</b>이에요."],
+["tip","실습창의 <b>‘입력값’</b> 칸에 값을 한 줄에 하나씩 미리 적어 두면, <code>input()</code>이 차례대로 읽어 가요."],
+["ex",`name = input("이름을 입력하세요: ")
+print(f"반가워요, {name}님!")`,"지호"],
+["h","숫자로 입력받기"],
+["ex",`a = int(input("첫 번째 수: "))
+b = int(input("두 번째 수: "))
+print("합:", a + b)`,"12\n8"]
+],ch:{q:"두 수를 입력받아 곱을 출력하세요. (입력값 칸에 <code>7</code>, <code>6</code>이 들어 있어요)",expect:"42",inputs:"7\n6"}},
+{id:"logic",u:2,t:"비교·논리 연산",b:[
+["p","비교 연산의 결과는 <code>True</code>(참) 또는 <code>False</code>(거짓)예요."],
+["ul",["<code>==</code> 같다, <code>!=</code> 다르다","<code>&gt;</code> 크다, <code>&lt;</code> 작다","<code>&gt;=</code> 크거나 같다, <code>&lt;=</code> 작거나 같다"]],
+["ex",`print(10 > 5)
+print(10 == 5)
+print(10 != 5)
+print(3 <= 3)`],
+["h","and, or, not"],
+["ex",`age = 15
+print(age >= 13 and age <= 15)
+print(age < 10 or age > 14)
+print(not True)`]
+],ch:{q:"<code>n = 24</code> 일 때, n이 3의 배수이면서 4의 배수인지 True/False로 출력하세요.",expect:"True"}},
+{id:"if",u:2,t:"조건문 if",b:[
+["p","조건이 참일 때만 코드를 실행해요. 조건 끝에는 <b>콜론(:)</b>, 실행할 코드는 <b>4칸 들여쓰기</b>를 해요."],
+["ex",`score = 85
+if score >= 60:
+    print("합격!")
+print("끝")`],
+["h","elif 와 else"],
+["ex",`score = 72
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+else:
+    print("D")`],
+["h","입력과 함께 쓰기"],
+["ex",`n = int(input("정수: "))
+if n % 2 == 0:
+    print("짝수")
+else:
+    print("홀수")`,"7"],
+["tip","콜론을 빼먹으면 <code>SyntaxError</code>, 들여쓰기가 맞지 않으면 <code>IndentationError</code>가 나요."]
+],ch:{q:"기온을 입력받아 30 이상이면 <code>더워요</code>, 아니면 <code>괜찮아요</code>를 출력하세요. (입력값: 31)",expect:"더워요",inputs:"31"}},
+{id:"for",u:2,t:"for 반복문",b:[
+["p","정해진 횟수만큼 반복할 때 <code>for</code>를 써요. <code>range()</code>와 자주 함께 써요."],
+["ex",`for i in range(5):
+    print(i)`],
+["ul",["<code>range(5)</code> → 0, 1, 2, 3, 4","<code>range(1, 6)</code> → 1, 2, 3, 4, 5","<code>range(0, 10, 2)</code> → 0, 2, 4, 6, 8"]],
+["h","구구단 3단"],
+["ex",`for i in range(1, 10):
+    print(f"3 x {i} = {3 * i}")`],
+["h","1부터 100까지의 합"],
+["ex",`total = 0
+for n in range(1, 101):
+    total += n
+print("1~100 합:", total)`],
+["h","문자열도 반복할 수 있어요"],
+["ex",`for ch in "PYTHON":
+    print(ch)`]
+],ch:{q:"1부터 10까지의 짝수를 모두 더한 값을 출력하세요.",expect:"30"}},
+{id:"while",u:2,t:"while 반복문",b:[
+["p","조건이 참인 동안 계속 반복해요."],
+["ex",`count = 1
+while count <= 5:
+    print(count)
+    count += 1`],
+["h","break 와 continue"],
+["ul",["<code>break</code> — 반복을 즉시 끝내요.","<code>continue</code> — 아래 코드를 건너뛰고 다음 반복으로 가요."]],
+["ex",`n = 0
+while True:
+    n += 1
+    if n == 3:
+        continue
+    if n > 6:
+        break
+    print(n)`],
+["tip","조건이 계속 참이면 <b>무한 반복</b>에 빠져요. <b>■ 정지</b>를 누르거나 10초가 지나면 자동으로 멈춰요."]
+],ch:{q:"1에서 시작해 2를 계속 곱할 때, 처음으로 1000을 넘는 수를 출력하세요.",expect:"1024"}},
+{id:"list",u:3,t:"리스트",b:[
+["p","리스트는 여러 값을 순서대로 담는 상자예요. 대괄호 <code>[ ]</code>를 써요."],
+["ex",`fruits = ["사과", "바나나", "포도"]
+print(fruits)
+print(fruits[0])
+print(len(fruits))`],
+["h","추가하고 지우기"],
+["ex",`fruits = ["사과", "바나나"]
+fruits.append("딸기")
+fruits.insert(0, "수박")
+fruits.remove("바나나")
+print(fruits)`],
+["h","반복문과 함께"],
+["ex",`scores = [88, 92, 75, 100]
+for s in scores:
+    print(s)
+print("평균:", sum(scores) / len(scores))
+print("최고:", max(scores))`],
+["h","정렬하기"],
+["ex",`nums = [5, 2, 9, 1]
+nums.sort()
+print(nums)`]
+],ch:{q:"리스트 <code>[3, 8, 1, 6]</code>의 최솟값과 최댓값을 <code>print(최솟값, 최댓값)</code>으로 출력하세요.",expect:"1 8"}},
+{id:"list2",u:3,t:"리스트 응용",b:[
+["h","슬라이싱"],
+["p","<code>[시작:끝]</code>으로 리스트의 일부를 잘라 와요. 끝 번호는 포함하지 않아요."],
+["ex",`nums = [10, 20, 30, 40, 50]
+print(nums[1:4])
+print(nums[:2])
+print(nums[-2:])
+print(nums[::-1])`],
+["h","enumerate — 번호 붙여 반복하기"],
+["ex",`names = ["하준", "서윤", "도윤"]
+for i, name in enumerate(names, 1):
+    print(i, name)`],
+["h","찾기와 세기"],
+["ex",`colors = ["빨강", "파랑", "빨강", "노랑"]
+print("파랑" in colors)
+print(colors.count("빨강"))
+print(colors.index("노랑"))`],
+["h","리스트 쉽게 만들기"],
+["ex",`nums = list(range(1, 6))
+print(nums)
+words = "사과 배 감".split()
+print(words)`]
+],ch:{q:"리스트 <code>[5, 3, 8, 1]</code>을 큰 수부터 정렬해 출력하세요. (힌트: <code>sort(reverse=True)</code>)",expect:"[8, 5, 3, 1]"}},
+{id:"dict",u:3,t:"딕셔너리",b:[
+["p","딕셔너리는 <b>키(key)</b>와 <b>값(value)</b>을 짝지어 저장해요. 중괄호 <code>{ }</code>를 써요."],
+["ex",`student = {"이름": "서연", "학년": 2, "반": 3}
+print(student["이름"])
+student["번호"] = 17
+print(student)`],
+["h","반복문과 함께"],
+["ex",`prices = {"김밥": 3000, "라면": 4000, "떡볶이": 5000}
+for menu, price in prices.items():
+    print(menu, price, "원")`]
+],ch:{q:"딕셔너리 <code>{\"사과\": 3, \"배\": 5}</code>의 값을 모두 더해 출력하세요.",expect:"8"}},
+{id:"tuple",u:3,t:"튜플과 집합",b:[
+["p","<b>튜플</b>은 리스트와 비슷하지만 소괄호 <code>( )</code>를 쓰고, 한 번 만들면 값을 바꿀 수 없어요."],
+["ex",`point = (3, 5)
+print(point[0])
+print(len(point))
+x, y = point
+print(x, y)`],
+["tip","<code>point[0] = 10</code>처럼 튜플을 바꾸려 하면 <code>TypeError</code>가 나요."],
+["h","집합(set)"],
+["p","집합은 <b>중복을 허락하지 않고</b> 순서가 없어요."],
+["ex",`nums = {1, 2, 2, 3, 3, 3}
+print(nums)
+nums.add(4)
+print(len(nums))`],
+["h","교집합, 합집합, 차집합"],
+["ex",`a = {"수학", "과학", "체육"}
+b = {"과학", "음악", "체육"}
+print(a & b)
+print(a | b)
+print(a - b)`]
+],ch:{q:"리스트 <code>[1, 1, 2, 3, 3, 3, 4]</code>에 서로 다른 값이 몇 개인지 <code>set</code>을 이용해 출력하세요.",expect:"4",need:"set"}},
+{id:"func",u:4,t:"함수",b:[
+["p","자주 쓰는 코드를 묶어 이름을 붙인 것이 함수예요. <code>def</code>로 만들어요."],
+["ex",`def greet():
+    print("안녕하세요!")
+
+greet()
+greet()`],
+["h","매개변수와 return"],
+["ex",`def add(a, b):
+    return a + b
+
+result = add(3, 5)
+print(result)
+print(add(10, 20))`],
+["ex",`def bmi(weight, height):
+    return weight / (height ** 2)
+
+print(round(bmi(50, 1.6), 1))`]
+],ch:{q:"숫자를 받아 제곱을 돌려주는 함수 <code>square(n)</code>을 만들고, <code>square(9)</code>의 결과를 출력하세요.",expect:"81",need:"def"}},
+{id:"func2",u:4,t:"함수 더 알아보기",b:[
+["h","기본값이 있는 매개변수"],
+["ex",`def hello(name, times=1):
+    for i in range(times):
+        print(f"안녕, {name}!")
+
+hello("유나")
+hello("시우", 3)`],
+["h","여러 값 돌려주기"],
+["ex",`def min_max(nums):
+    return min(nums), max(nums)
+
+low, high = min_max([7, 2, 9, 4])
+print(low, high)`],
+["h","지역 변수"],
+["p","함수 안에서 만든 변수는 함수 안에서만 쓰여요."],
+["ex",`def f():
+    x = 10
+    print("함수 안:", x)
+
+x = 1
+f()
+print("함수 밖:", x)`]
+],ch:{q:"점수를 받아 90 이상이면 <code>\"A\"</code>, 80 이상이면 <code>\"B\"</code>, 그 외는 <code>\"C\"</code>를 돌려주는 함수 <code>grade(score)</code>를 만들고 <code>print(grade(85))</code>를 실행하세요.",expect:"B",need:"def"}},
+{id:"module",u:4,t:"모듈 (random, math)",b:[
+["p","<code>import</code>로 다른 사람이 만들어 둔 기능(모듈)을 가져와 쓸 수 있어요."],
+["ex",`import random
+print(random.randint(1, 6))
+print(random.choice(["가위", "바위", "보"]))`],
+["ex",`import random
+menu = ["짜장면", "짬뽕", "볶음밥"]
+random.shuffle(menu)
+print(menu)`],
+["h","math 모듈"],
+["ex",`import math
+print(math.sqrt(16))
+print(math.pi)`]
+],ch:{q:"<code>math.sqrt()</code>로 144의 제곱근을 구해 정수로 바꿔 출력하세요.",expect:"12",need:"sqrt"}},
+{id:"try",u:4,t:"예외 처리",b:[
+["p","오류가 나도 프로그램이 멈추지 않도록 <code>try</code>와 <code>except</code>로 감쌀 수 있어요."],
+["ex",`try:
+    n = int(input("숫자: "))
+    print(n * 2)
+except ValueError:
+    print("숫자를 입력해야 해요!")`,"abc"],
+["ex",`try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("0으로 나눌 수 없어요")
+finally:
+    print("계산 끝")`],
+["h","올바른 값을 받을 때까지"],
+["ex",`while True:
+    try:
+        age = int(input("나이: "))
+        break
+    except ValueError:
+        print("숫자로 다시 입력하세요")
+print("입력한 나이:", age)`,"열다섯\n15"]
+],ch:{q:"값을 입력받아 정수로 바꾸고, 바꿀 수 없으면 <code>오류</code>를 출력하세요. (입력값: hello)",expect:"오류",inputs:"hello",need:"try"}},
+{id:"guess",u:5,t:"프로젝트: 숫자 맞히기",b:[
+["p","변수, 입력, 조건문, 반복문, random을 모두 써서 게임을 만들어 봐요."],
+["ex",`import random
+
+answer = random.randint(1, 100)
+tries = 0
+print("1부터 100 사이의 숫자를 맞혀 보세요! (기회 7번)")
+
+while tries < 7:
+    guess = int(input("숫자: "))
+    tries += 1
+    if guess < answer:
+        print("더 큰 수예요")
+    elif guess > answer:
+        print("더 작은 수예요")
+    else:
+        print(f"정답! {tries}번 만에 맞혔어요")
+        break
+
+if guess != answer:
+    print(f"아쉬워요. 정답은 {answer}였어요.")`,"50\n25\n75\n12\n37\n62\n88"],
+["tip","입력값 칸의 숫자를 바꿔 가며 여러 번 실행해 보세요. 범위를 반씩 줄이면 7번 안에 꼭 맞힐 수 있어요!"],
+["h","더 해 보기"],
+["ul",["기회를 10번으로 늘려 보세요.","정답과의 차이가 10 이하이면 ‘아주 가까워요!’를 출력해 보세요."]]
+]},
+{id:"star",u:5,t:"프로젝트: 구구단과 별 찍기",b:[
+["p","반복문 안에 반복문을 넣는 <b>중첩 반복문</b>을 연습해요."],
+["ex",`for dan in range(2, 10):
+    print(f"== {dan}단 ==")
+    for i in range(1, 10):
+        print(f"{dan} x {i} = {dan * i}")`],
+["h","별 계단"],
+["ex",`for i in range(1, 6):
+    print("*" * i)`],
+["h","별 피라미드"],
+["ex",`n = int(input("높이: "))
+for i in range(1, n + 1):
+    print(" " * (n - i) + "*" * (2 * i - 1))`,"5"]
+],ch:{q:"높이 3인 거꾸로 된 별 계단을 출력하세요.<br><code>***</code> → <code>**</code> → <code>*</code>",expect:"***\n**\n*"}},
+{id:"rps",u:5,t:"프로젝트: 가위바위보",b:[
+["p","딕셔너리로 ‘무엇이 무엇을 이기는지’ 저장하면 승패 판정이 아주 간단해져요."],
+["ex",`import random
+
+choices = ["가위", "바위", "보"]
+win = {"가위": "보", "바위": "가위", "보": "바위"}
+score = 0
+
+for round_no in range(1, 4):
+    me = input(f"{round_no}판 - 가위/바위/보: ")
+    com = random.choice(choices)
+    print("컴퓨터:", com)
+    if me == com:
+        print("비겼어요")
+    elif win[me] == com:
+        print("이겼어요!")
+        score += 1
+    else:
+        print("졌어요")
+
+print(f"3판 중 {score}판 이겼어요")`,"가위\n바위\n보"],
+["tip","<code>win[me]</code>는 ‘내가 낸 것이 이기는 상대’예요. 그게 컴퓨터가 낸 것과 같으면 내가 이긴 거예요."],
+["h","더 해 보기"],
+["ul",["<code>if me not in choices:</code>로 잘못 입력한 경우를 처리해 보세요.","5판 3선승제로 바꿔 보세요."]]
+]},
+{id:"report",u:5,t:"프로젝트: 성적표 만들기",b:[
+["p","딕셔너리와 반복문으로 과목별 점수, 총점, 평균을 계산해요."],
+["ex",`scores = {"국어": 92, "영어": 85, "수학": 78, "과학": 88}
+
+total = 0
+for subject, s in scores.items():
+    print(f"{subject}: {s}점")
+    total += s
+
+avg = total / len(scores)
+print("-" * 15)
+print(f"총점: {total}점")
+print(f"평균: {avg:.1f}점")
+
+best = max(scores, key=scores.get)
+print("가장 잘한 과목:", best)`],
+["tip","<code>{avg:.1f}</code>는 소수 첫째 자리까지 보여 줘요."],
+["h","여러 학생에게 등급 매기기"],
+["ex",`names = ["민서", "준우", "하은"]
+scores = [88, 95, 72]
+
+for name, s in zip(names, scores):
+    if s >= 90:
+        grade = "A"
+    elif s >= 80:
+        grade = "B"
+    else:
+        grade = "C"
+    print(f"{name}: {s}점 ({grade})")`]
+],ch:{q:"점수 리스트 <code>[70, 85, 90]</code>의 평균을 소수 첫째 자리까지 출력하세요.",expect:"81.7"}},
+{id:"calc",u:5,t:"프로젝트: 계산기",b:[
+["p","두 수와 연산자를 입력받아 계산하는 프로그램이에요."],
+["ex",`a = float(input("첫 번째 수: "))
+op = input("연산자(+ - * /): ")
+b = float(input("두 번째 수: "))
+
+if op == "+":
+    print("결과:", a + b)
+elif op == "-":
+    print("결과:", a - b)
+elif op == "*":
+    print("결과:", a * b)
+elif op == "/":
+    if b == 0:
+        print("0으로 나눌 수 없어요")
+    else:
+        print("결과:", a / b)
+else:
+    print("모르는 연산자예요")`,"12\n*\n4"],
+["h","함수로 정리하기"],
+["ex",`def calc(a, op, b):
+    if op == "+":
+        return a + b
+    if op == "-":
+        return a - b
+    if op == "*":
+        return a * b
+    if op == "/":
+        return a / b
+
+print(calc(8, "+", 2))
+print(calc(8, "/", 2))`],
+["h","더 해 보기"],
+["ul",["<code>**</code>(거듭제곱)와 <code>%</code>(나머지) 연산자를 추가해 보세요.","<code>try</code>로 숫자가 아닌 값이 들어왔을 때를 처리해 보세요."]]
+]}
+];
+
+/* ================= 공통 도구 ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KW = new Set("False None True and as break continue def elif else for from if import in is not or pass return while with try except finally lambda global".split(" "));
+const BI = new Set("print input int str float len range type list dict set tuple sum max min round sorted abs bool enumerate zip".split(" "));
+const RE = /(#.*$)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/gm;
+function hl(src){
+  let out = "", last = 0;
+  src.replace(RE, (m, c, s, n, w, off) => {
+    out += esc(src.slice(last, off)); last = off + m.length;
+    const cls = c ? "c" : s ? "s" : n ? "n" : KW.has(m) ? "k" : BI.has(m) ? "b" : "";
+    out += cls ? `<span class="${cls}">${esc(m)}</span>` : esc(m);
+    return m;
+  });
+  return out + esc(src.slice(last));
+}
+const ls = {
+  get(k, d){ try{ const v = localStorage.getItem("pyk-" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("pyk-" + k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem("pyk-" + k); }catch(e){} }
+};
+let toastT;
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+const ago = ts => { if(!ts) return "-"; const m = Math.round((Date.now() - ts) / 60000); if(m < 1) return "방금"; if(m < 60) return m + "분 전"; const h = Math.round(m / 60); if(h < 24) return h + "시간 전"; const d = new Date(ts); return `${d.getMonth() + 1}/${d.getDate()}`; };
+const rid = () => Math.random().toString(36).slice(2, 9);
+const uidOf = nick => "u" + [...new TextEncoder().encode(nick)].map(b => b.toString(16).padStart(2, "0")).join("");
+
+/* 복사 방지 */
+const selInNoCopy = () => { const s = getSelection(); if(!s || !s.rangeCount || s.isCollapsed) return false; const n = s.getRangeAt(0).commonAncestorContainer; const el = n.nodeType === 1 ? n : n.parentElement; return !!(el && el.closest(".nocopy, .art")); };
+["copy","cut"].forEach(ev => document.addEventListener(ev, e => { if(e.target.closest?.("textarea, input")) return; if(selInNoCopy()){ e.preventDefault(); toast("예제는 복사할 수 없어요. 직접 입력해 보세요!"); } }));
+document.addEventListener("contextmenu", e => { if(e.target.closest(".nocopy, .ex")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if(e.target.closest?.(".nocopy, .ex")) e.preventDefault(); });
+["paste","drop"].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if(t.classList?.contains("code") || t.id === "tin"){ e.preventDefault(); toast("붙여넣기는 막혀 있어요. 한 글자씩 직접 입력해요!"); } }, true));
+
+/* ================= 레슨 목록 (기본 + 선생님이 넣은 것) ================= */
+let custom = [];
+function parseSrc(src){
+  const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const lines = String(src || "").replace(/\r/g, "").split("\n"), out = [];
+  let para = [], list = [];
+  const flushP = () => { if(para.length){ out.push(["p", inl(para.join(" "))]); para = []; } };
+  const flushL = () => { if(list.length){ out.push(["ul", list.map(inl)]); list = []; } };
+  for(let i = 0; i < lines.length; i++){
+    const ln = lines[i];
+    if(/^```/.test(ln.trim())){
+      flushP(); flushL(); const code = []; i++;
+      while(i < lines.length && !/^```/.test(lines[i].trim())) code.push(lines[i++]);
+      let inputs = "";
+      const nx = lines[i + 1];
+      if(nx && /^입력\s*:/.test(nx.trim())){ inputs = nx.trim().replace(/^입력\s*:\s*/, "").split(",").map(s => s.trim()).join("\n"); i++; }
+      out.push(["ex", code.join("\n"), inputs]);
+    } else if(/^##\s+/.test(ln)){ flushP(); flushL(); out.push(["h", inl(ln.replace(/^##\s+/, ""))]); }
+    else if(/^>\s?/.test(ln)){ flushP(); flushL(); out.push(["tip", inl(ln.replace(/^>\s?/, ""))]); }
+    else if(/^[-*]\s+/.test(ln)){ flushP(); list.push(ln.replace(/^[-*]\s+/, "")); }
+    else if(!ln.trim()){ flushP(); flushL(); }
+    else { flushL(); para.push(ln.trim()); }
+  }
+  flushP(); flushL();
+  return out;
+}
+function customToLesson(c){
+  const ch = c.q ? { q: esc(c.q), expect: String(c.expect || "").split("/").map(s => s.trim()).join("\n"), inputs: String(c.inputs || "").split(",").map(s => s.trim()).filter(Boolean).join("\n") } : null;
+  return { id: c.id, t: c.t || "새 레슨", unit: c.unit || UNITS[0], b: parseSrc(c.src), ch: ch && ch.expect ? ch : null, custom: true, safeT: true };
+}
+let UNITLIST = UNITS.slice(), LESSONS = [];
+function rebuild(){
+  UNITLIST = UNITS.slice();
+  custom.forEach(c => { if(c.unit && !UNITLIST.includes(c.unit)) UNITLIST.push(c.unit); });
+  const byUnit = UNITLIST.map(u => BUILT.filter(x => UNITS[x.u] === u).map(x => ({ ...x, unit: u })));
+  custom.slice().sort((a, b) => (a.at || 0) - (b.at || 0)).forEach(c => {
+    const ui = UNITLIST.indexOf(c.unit || UNITS[0]), arr = byUnit[ui];
+    const idx = c.after ? arr.findIndex(x => x.id === c.after) : -1;
+    arr.splice(idx >= 0 ? idx + 1 : arr.length, 0, customToLesson(c));
+  });
+  LESSONS = byUnit.flat();
+}
+const title = x => x.custom ? esc(x.t) : x.t;
+rebuild();
+
+/* ================= 학생 (닉네임, 진도, 내 예제) ================= */
+let me = ls.get("me", ""), prof = null, snips = [];
+let db = null, user = null, canEdit = false, dbState = "wait";
+const blankProf = nick => ({ nick, done: {}, seen: {}, last: "", at: 0, typing: {} });
+function mergeProf(a, b){
+  const m = blankProf(a.nick || b.nick);
+  for(const k of ["done", "seen"]) { m[k] = { ...(b[k] || {}), ...(a[k] || {}) }; for(const id in b[k] || {}) if(a[k]?.[id]) m[k][id] = Math.min(a[k][id], b[k][id]); }
+  m.typing = { ...(b.typing || {}) }; for(const lv in a.typing || {}) m.typing[lv] = Math.max(a.typing[lv], m.typing[lv] || 0);
+  const newer = (a.at || 0) >= (b.at || 0) ? a : b; m.last = newer.last || a.last || b.last || ""; m.at = Math.max(a.at || 0, b.at || 0);
+  return m;
+}
+function whoLabel(){
+  $("who").innerHTML = me ? `${esc(me)}<small>${dbState === "ok" ? "· 서버 저장" : dbState === "wait" ? "· 연결 중" : "· 이 기기 저장"}</small>` : (canEdit ? "선생님" : "로그인");
+  syncBar();
+}
+let saveT = null, warnedSave = false;
+function saveProf(){
+  if(!me || !prof) return;
+  prof.at = Date.now(); ls.set("p-" + me, prof);
+  clearTimeout(saveT);
+  saveT = setTimeout(pushProf, 1200);
+}
+function pushProf(){
+  if(!db || !me || !prof) return;
+  db.doc("students/" + uidOf(me)).set({ ...prof, id: uidOf(me), nick: me, snips: snips.length }).then(() => { if(dbState !== "ok"){ dbState = "ok"; whoLabel(); } }).catch(() => {
+    dbState = "local"; whoLabel();
+    if(!warnedSave){ warnedSave = true; toast("진도가 이 기기에만 저장돼요. 선생님이 페이지를 ‘참여’ 권한으로 공유해야 진도가 모여요."); }
+  });
+}
+function markSeen(id){ if(!prof) return; if(!prof.seen[id]) prof.seen[id] = Date.now(); prof.last = id; saveProf(); }
+function markDone(id){ if(!prof) return; if(!prof.done[id]) prof.done[id] = Date.now(); saveProf(); }
+const isDone = id => !!prof?.done?.[id], isSeen = id => !!prof?.seen?.[id];
+
+const snipSaveT = {};
+function saveSnip(s, now){
+  s.at = Date.now(); ls.set("s-" + me, snips);
+  clearTimeout(snipSaveT[s.id]);
+  const go = () => db && db.doc(`students/${uidOf(me)}/snips/${s.id}`).set(s).catch(() => {});
+  now ? go() : (snipSaveT[s.id] = setTimeout(go, 1500));
+}
+function delSnip(id){
+  snips = snips.filter(s => s.id !== id); ls.set("s-" + me, snips);
+  clearTimeout(snipSaveT[id]);
+  db && db.doc(`students/${uidOf(me)}/snips/${id}`).delete().catch(() => {});
+  saveProf();
+}
+async function syncRemote(){
+  if(!db || !me) return;
+  const id = uidOf(me);
+  try{
+    const snap = await db.doc("students/" + id).get();
+    if(snap.exists) prof = mergeProf(prof, snap.data());
+    const qs = await db.collection(`students/${id}/snips`).get();
+    const map = new Map(snips.map(s => [s.id, s]));
+    qs.docs.forEach(d => { const r = d.data(); if(r && r.id && (!map.has(r.id) || (map.get(r.id).at || 0) < (r.at || 0))) map.set(r.id, { ...r }); });
+    snips = [...map.values()].sort((a, b) => (b.at || 0) - (a.at || 0));
+    ls.set("p-" + me, prof); ls.set("s-" + me, snips);
+    dbState = "ok"; whoLabel(); pushProf(); refresh();
+  }catch(e){ dbState = "local"; whoLabel(); }
+}
+function login(nick){
+  me = nick; ls.set("me", me);
+  prof = mergeProf(ls.get("p-" + me, blankProf(me)), blankProf(me));
+  const old = ls.get("done", null); if(old && !ls.get("migrated", false)){ for(const k in old) prof.done[k] = prof.done[k] || Date.now(); ls.set("migrated", true); }
+  snips = ls.get("s-" + me, []);
+  $("login").hidden = true; whoLabel(); saveProf(); syncRemote(); refresh();
+}
+
+/* 로그인 화면 */
+let pendingNick = "";
+$("lf").onsubmit = async e => {
+  e.preventDefault();
+  const nick = $("nick").value.trim().replace(/\s+/g, " ");
+  if(nick.length < 2){ $("lmsg").textContent = "닉네임은 2글자 이상으로 해 주세요."; return; }
+  if(db && !ls.get("p-" + nick, null) && pendingNick !== nick){
+    $("lmsg").textContent = "확인 중…";
+    try{
+      const snap = await db.doc("students/" + uidOf(nick)).get();
+      if(snap.exists){
+        pendingNick = nick;
+        $("lmsg").innerHTML = `‘${esc(nick)}’ 닉네임으로 공부한 기록이 이미 있어요. 본인이 맞나요?<div class="alt"><button class="pri" id="lYes">네, 이어서 할게요</button><button id="lNo">다른 닉네임 쓸게요</button></div>`;
+        $("lYes").onclick = () => login(nick);
+        $("lNo").onclick = () => { pendingNick = ""; $("lmsg").textContent = ""; $("nick").select(); };
+        return;
+      }
+    }catch(err){}
+  }
+  $("lmsg").textContent = ""; login(nick);
+};
+$("who").onclick = () => { $("nick").value = me || ""; $("lmsg").textContent = me ? "다른 닉네임으로 바꾸면 그 닉네임의 진도로 이어져요." : ""; $("login").hidden = false; $("nick").focus(); };
+$("asTeacher").onclick = () => { $("login").hidden = true; location.hash = "teacher"; };
+
+/* ================= 파이썬 실행기 (Pyodide, Worker) ================= */
+const PRE = ["import builtins, sys","def _inp(prompt=''):","    sys.stdout.write(str(prompt))","    if not __inputs:","        raise EOFError('입력값이 부족해요')","    v = __inputs.pop(0)","    sys.stdout.write(v + '\\n')","    return v","builtins.input = _inp"].join("\n");
+const WSRC = 'importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");' +
+'var py,dec=new TextDecoder(),PRE=' + JSON.stringify(PRE) + ';' +
+'var ready=loadPyodide().then(function(p){py=p;var w={write:function(b){postMessage({t:"out",s:dec.decode(b,{stream:true})});return b.length}};p.setStdout(w);p.setStderr(w);postMessage({t:"ready"})},function(e){postMessage({t:"fail",s:String(e)})});' +
+'function fl(){try{py.runPython("import sys\\nsys.stdout.flush()")}catch(x){}}' +
+'onmessage=async function(e){await ready;var d=e.data;try{py.globals.set("__inputs",py.toPy(d.inputs));py.runPython(PRE);var ns=py.runPython("{\'__name__\':\'__main__\'}");await py.runPythonAsync(d.code,{globals:ns});fl();postMessage({t:"done"})}catch(err){fl();postMessage({t:"error",s:String(err&&err.message||err)})}};';
+const HINT = {
+  SyntaxError: "문법이 틀렸어요. 괄호·따옴표의 짝, 콜론(:)을 확인해 보세요.",
+  IndentationError: "들여쓰기(빈칸 4칸)가 맞지 않아요.",
+  NameError: "만들지 않은 이름을 썼어요. 철자, 대소문자, 따옴표를 확인해 보세요.",
+  TypeError: "서로 다른 자료형끼리 계산했어요. int()나 str()로 바꿔 보세요.",
+  ValueError: "알맞지 않은 값이에요. 숫자 자리에 글자가 들어가지 않았는지 확인해 보세요.",
+  ZeroDivisionError: "0으로는 나눌 수 없어요.",
+  IndexError: "리스트나 문자열의 범위를 벗어났어요. 번호는 0부터 시작해요.",
+  KeyError: "딕셔너리에 없는 키예요.",
+  EOFError: "입력값이 부족해요. ‘입력값’ 칸에 한 줄씩 더 적어 주세요.",
+  AttributeError: "그런 기능(메서드)은 없어요. 철자를 확인해 보세요."
+};
+function friendly(msg){
+  const lines = msg.trim().split("\n"); let ln = null;
+  lines.forEach(l => { const m = l.match(/File "<exec>", line (\d+)/); if(m) ln = m[1]; });
+  const last = lines[lines.length - 1] || msg, type = last.split(":")[0].trim();
+  return `\n<span class="e">${ln ? ln + "번째 줄에서 " : ""}오류가 났어요\n${esc(last)}</span>\n<span class="h">힌트: ${esc(HINT[type] || "오류 메시지를 읽고 코드를 다시 살펴보세요.")}</span>\n`;
+}
+const RUN = { worker: null, ready: false, owner: null, killT: null, status: "파이썬 대기 중", cls: "" };
+function pyStatus(t, cls){ RUN.status = t; RUN.cls = cls || ""; document.querySelectorAll(".pystat").forEach(p => { p.textContent = t; p.className = "pill pystat " + RUN.cls; }); }
+function boot(){
+  if(RUN.worker) return;
+  pyStatus("파이썬 불러오는 중… (처음엔 10초쯤)");
+  try{ RUN.worker = new Worker(URL.createObjectURL(new Blob([WSRC], { type: "text/javascript" }))); }
+  catch(e){ pyStatus("실행기를 열 수 없어요", "bad"); return; }
+  RUN.worker.onmessage = e => {
+    const m = e.data, o = RUN.owner;
+    if(m.t === "ready"){ RUN.ready = true; pyStatus("파이썬 준비 완료", "ok"); }
+    else if(m.t === "fail") pyStatus("불러오기 실패 · 새로고침해 주세요", "bad");
+    else if(m.t === "out" && o){ o.outText += m.s; o.outHtml += esc(m.s); o.paint(); }
+    else if(m.t === "error" && o){ o.outHtml += friendly(m.s); o.paint(); o.finish(false); }
+    else if(m.t === "done" && o) o.finish(true);
+  };
+  RUN.worker.onerror = () => pyStatus("불러오기 실패 · 인터넷 연결을 확인하세요", "bad");
+}
+
+const IDE_HTML = `
+<div class="idehead"><b class="ilabel">실습</b><span class="pill pystat"></span></div>
+<div class="ref" hidden><div class="exh">보고 따라 입력하세요 · 복사할 수 없어요</div><pre class="nocopy rcode"></pre></div>
+<div class="chalbox" hidden></div>
+<div class="ed"><div class="gut">1</div><textarea class="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="여기에 코드를 직접 입력하세요" aria-label="코드 입력"></textarea></div>
+<div class="btns"><button class="pri run">▶ 실행 (Ctrl+Enter)</button><button class="stop">■ 정지</button><button class="wipe">코드 지우기</button></div>
+<label>입력값 <small>— input()이 한 줄씩 차례대로 읽어요</small><textarea class="inputs" rows="2" spellcheck="false" placeholder="예) 민준"></textarea></label>
+<div class="outh">실행 결과</div><pre class="out"></pre><div class="verdict"></div>`;
+class IDE {
+  constructor(root, onChange){
+    root.classList.add("ide"); root.innerHTML = IDE_HTML;
+    const q = s => root.querySelector(s);
+    Object.assign(this, { root, q, code: q(".code"), gut: q(".gut"), out: q(".out"), inputs: q(".inputs"), onChange, ctx: { key: "free" }, outText: "", outHtml: "", running: false, flushQ: false, wipeArm: false });
+    const c = this.code;
+    c.addEventListener("scroll", () => this.gut.scrollTop = c.scrollTop);
+    c.addEventListener("input", () => { this.syncGut(); this.save(); });
+    this.inputs.addEventListener("input", () => this.save());
+    c.addEventListener("keydown", e => {
+      if(e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); this.run(); return; }
+      if(e.key === "Tab"){ e.preventDefault(); c.setRangeText("    ", c.selectionStart, c.selectionEnd, "end"); c.dispatchEvent(new Event("input")); }
+      if(e.key === "Enter" && !e.shiftKey && !e.isComposing){
+        const before = c.value.slice(0, c.selectionStart), line = before.slice(before.lastIndexOf("\n") + 1);
+        let ind = line.match(/^ */)[0]; if(/:\s*$/.test(line)) ind += "    ";
+        e.preventDefault(); c.setRangeText("\n" + ind, c.selectionStart, c.selectionEnd, "end"); c.dispatchEvent(new Event("input"));
+      }
+    });
+    q(".run").onclick = () => this.run();
+    q(".stop").onclick = () => this.running ? this.stop() : toast("실행 중인 코드가 없어요.");
+    q(".wipe").onclick = () => {
+      const b = q(".wipe");
+      if(!this.wipeArm){ this.wipeArm = true; b.textContent = "정말 지울까요?"; setTimeout(() => { this.wipeArm = false; b.textContent = "코드 지우기"; }, 2500); return; }
+      this.wipeArm = false; b.textContent = "코드 지우기"; c.value = ""; c.dispatchEvent(new Event("input")); c.focus();
+    };
+    pyStatus(RUN.status, RUN.cls);
+  }
+  set(ctx, code, inputs){
+    this.ctx = ctx;
+    this.q(".ilabel").textContent = ctx.label || "실습";
+    const r = this.q(".ref"); r.hidden = !ctx.ref; if(ctx.ref) this.q(".rcode").innerHTML = hl(ctx.ref);
+    const cb = this.q(".chalbox"); cb.hidden = !ctx.chal; if(ctx.chal) cb.innerHTML = `<b>도전 과제</b><br>${ctx.chal.q}`;
+    this.code.value = code ?? ls.get(`d-${me}-${ctx.key}`, "");
+    this.inputs.value = inputs ?? ctx.inputs ?? "";
+    this.out.innerHTML = '<span class="sys">실행 버튼을 누르면 결과가 여기에 나와요.</span>';
+    this.verdict(""); this.syncGut(); boot();
+  }
+  save(){ if(this.onChange) this.onChange(this); else ls.set(`d-${me}-${this.ctx.key}`, this.code.value); }
+  syncGut(){ const n = this.code.value.split("\n").length; let s = ""; for(let i = 1; i <= n; i++) s += i + "\n"; this.gut.textContent = s; this.gut.scrollTop = this.code.scrollTop; }
+  verdict(t, ok){ const v = this.q(".verdict"); v.className = "verdict " + (t ? (ok ? "ok" : "no") : ""); v.textContent = t; }
+  paint(){
+    if(this.flushQ) return; this.flushQ = true;
+    requestAnimationFrame(() => { this.flushQ = false; if(this.outHtml.length > 200000) this.outHtml = this.outHtml.slice(-200000); this.out.innerHTML = this.outHtml; this.out.scrollTop = 1e9; });
+  }
+  run(){
+    if(RUN.owner && RUN.owner.running) return toast("다른 코드가 실행 중이에요.");
+    if(!RUN.ready){ toast("파이썬을 불러오는 중이에요. 잠시만 기다려 주세요!"); boot(); return; }
+    if(!this.code.value.trim()){ toast("먼저 코드를 입력해 주세요."); return; }
+    RUN.owner = this; this.running = true; this.outText = ""; this.outHtml = "";
+    this.out.innerHTML = '<span class="sys">실행 중…</span>'; this.verdict(""); pyStatus("실행 중…");
+    const inputs = this.inputs.value.split("\n"); while(inputs.length && inputs[inputs.length - 1] === "") inputs.pop();
+    RUN.worker.postMessage({ code: this.code.value, inputs });
+    RUN.killT = setTimeout(() => this.stop("10초가 지나서 자동으로 멈췄어요. 무한 반복이 아닌지 확인해 보세요."), 10000);
+  }
+  finish(ok){
+    clearTimeout(RUN.killT); this.running = false; pyStatus("파이썬 준비 완료", "ok");
+    if(!this.outHtml){ this.outHtml = '<span class="sys">(출력된 내용이 없어요)</span>'; this.paint(); }
+    const ch = this.ctx.chal; if(!ch) return;
+    const want = ch.expect.split("\n").map(s => s.trimEnd());
+    const got = this.outText.split("\n").map(s => s.trimEnd()); while(got.length && got[got.length - 1] === "") got.pop();
+    const tail = got.slice(-want.length);
+    const okOut = ok && tail.length === want.length && tail.every((s, i) => s === want[i]);
+    const okNeed = !ch.need || this.code.value.includes(ch.need);
+    if(okOut && okNeed){ this.verdict("정답이에요! 도전 과제를 완료했어요.", true); markDone(this.ctx.chalId); refresh(); }
+    else if(okOut) this.verdict(`결과는 맞았어요. 이번 레슨에서 배운 ${ch.need} 를 꼭 사용해 보세요.`, false);
+    else this.verdict(`아직이에요. 기대하는 결과: ${ch.expect.split("\n").join(" / ")}`, false);
+  }
+  stop(why){
+    if(!this.running) return;
+    clearTimeout(RUN.killT); RUN.worker.terminate(); RUN.worker = null; RUN.ready = false; this.running = false;
+    this.outHtml += `\n<span class="e">${esc(why || "실행을 멈췄어요.")}</span>\n`; this.paint();
+    boot();
+  }
+}
+
+/* ================= 홈 ================= */
+$("heroCode").innerHTML = hl(`name = input("이름: ")
+print(f"{name}님, 3단을 시작합니다")
+
+for i in range(1, 4):
+    print(f"3 x {i} = {3 * i}")`);
+function counts(){
+  const ids = new Set(LESSONS.map(x => x.id)), chs = LESSONS.filter(x => x.ch);
+  return { total: LESSONS.length, seen: Object.keys(prof?.seen || {}).filter(i => ids.has(i)).length, chTotal: chs.length, chDone: chs.filter(x => isDone(x.id)).length };
+}
+function renderHome(){
+  $("homeTitle").textContent = me ? `${me}님의 학습 현황` : "배우는 내용";
+  $("homeUnits").innerHTML = UNITLIST.map((u, ui) => { const ls2 = LESSONS.filter(x => x.unit === u); return ls2.length ? `<div class="unit">${ui + 1}. ${esc(u)}</div><div class="cards">${
+    ls2.map(x => `<a href="#lesson-${x.id}"><span>${title(x)}</span>${isDone(x.id) ? '<span class="done-mark">✓</span>' : isSeen(x.id) ? "<small>읽음</small>" : x.ch ? "<small>도전 과제</small>" : ""}</a>`).join("")}</div>` : ""; }).join("");
+  const c = counts();
+  $("progFill").style.width = (c.seen / c.total * 100) + "%";
+  $("progTxt").textContent = `${Math.round(c.seen / c.total * 100)}% · 레슨 ${c.seen}/${c.total} · 도전 과제 ${c.chDone}/${c.chTotal}`;
+  if(prof?.last && LESSONS.some(x => x.id === prof.last)){ $("goLearn").href = "#lesson-" + prof.last; $("goLearn").textContent = "이어서 공부하기"; }
+}
+
+/* ================= 레슨 + 실습 ================= */
+let curLesson = null;
+const lessonIde = new IDE($("lessonIde"));
+let tocHidden = ls.get("notoc", false);
+function renderSide(){
+  const c = counts();
+  $("side").innerHTML = `<div class="sh"><b>레슨 목차</b><button id="tocHide" title="목차 접기">‹ 접기</button></div><div class="sp">진도 ${Math.round(c.seen / c.total * 100)}% · 도전 ${c.chDone}/${c.chTotal} · <a href="#" id="sideSend" style="display:inline;padding:0;color:var(--link);font-size:13px">진도 보내기</a></div>` +
+    UNITLIST.map(u => { const arr = LESSONS.filter(x => x.unit === u); return arr.length ? `<h4>${esc(u)}</h4>` + arr.map(x =>
+    `<a href="#lesson-${x.id}" class="${x.id === curLesson ? "on" : ""}"><span>${title(x)}</span>${x.custom ? "<em>추가</em>" : ""}${isDone(x.id) ? '<span class="done-mark">✓</span>' : isSeen(x.id) ? '<span class="seen">•</span>' : ""}</a>`).join("") : ""; }).join("");
+  $("tocHide").onclick = () => setToc(true);
+  $("sideSend").onclick = e => { e.preventDefault(); openSend(); };
+}
+function setToc(hide){
+  tocHidden = hide; ls.set("notoc", hide);
+  $("learn").classList.toggle("notoc", hide);
+  if(curLesson) renderArticleHead();
+}
+function block(b, id, j){
+  const [k, v, extra] = b;
+  if(k === "p") return `<p>${v}</p>`;
+  if(k === "h") return `<h2>${v}</h2>`;
+  if(k === "tip") return `<div class="tip">${v}</div>`;
+  if(k === "ul") return `<ul>${v.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  if(k === "ex") return `<div class="ex" data-ex="${j}"><div class="exh">예제</div><pre class="nocopy">${hl(v)}</pre>${extra ? `<div class="inp">입력값: ${esc(extra.split("\n").join(", "))}</div>` : ""}<button data-try="${id}:${j}">직접 해보기 ›</button></div>`;
+  return "";
+}
+function lessonHTML(x, i){
+  const prev = LESSONS[i - 1], next = LESSONS[i + 1];
+  return `<div class="crumb" id="crumb"></div><h1>${title(x)}</h1>` +
+    x.b.map((b, j) => block(b, x.id, j)).join("") +
+    (x.ch ? `<div class="chal"><h2>도전 과제 ${isDone(x.id) ? "✓ 완료" : ""}</h2><p>${x.ch.q}</p><button class="pri" data-chal="${x.id}">도전하기 ›</button></div>` : "") +
+    (i >= 0 ? `<div class="pn">${prev ? `<a href="#lesson-${prev.id}">‹ ${title(prev)}</a>` : "<span></span>"}${next ? `<a href="#lesson-${next.id}">${title(next)} ›</a>` : `<a href="#typing">타자 연습하러 가기 ›</a>`}</div>` : "");
+}
+function renderArticleHead(){
+  const i = LESSONS.findIndex(x => x.id === curLesson), x = LESSONS[i]; if(!x) return;
+  $("crumb").innerHTML = `${tocHidden ? '<button id="tocShow">☰ 목차 보기</button>' : ""}<span>${esc(x.unit)} · ${i + 1} / ${LESSONS.length}</span>`;
+  if($("tocShow")) $("tocShow").onclick = () => setToc(false);
+}
+function renderLesson(id){
+  let i = LESSONS.findIndex(x => x.id === id); if(i < 0) i = 0;
+  const x = LESSONS[i], changed = curLesson !== x.id;
+  curLesson = x.id;
+  $("learn").classList.toggle("notoc", tocHidden);
+  renderSide();
+  $("art").innerHTML = lessonHTML(x, i); renderArticleHead();
+  if(changed){
+    lessonIde.set({ key: x.id + "-free", label: "자유 실습 · " + x.t });
+    markSeen(x.id); renderSide();
+    $("side").classList.remove("open"); $("sideBtn").setAttribute("aria-expanded", "false");
+    scrollTo(0, 0); $("art").scrollTop = 0;
+  }
+}
+$("sideBtn").onclick = () => { const o = $("side").classList.toggle("open"); $("sideBtn").setAttribute("aria-expanded", o); };
+$("art").addEventListener("click", e => {
+  const t = e.target.closest("[data-try]"), c = e.target.closest("[data-chal]");
+  const x = LESSONS.find(y => y.id === curLesson); if(!x) return;
+  if(t){
+    const j = +t.dataset.try.split(":")[1], b = x.b[j];
+    const n = x.b.slice(0, j + 1).filter(y => y[0] === "ex").length;
+    lessonIde.set({ key: `${x.id}-${j}`, ref: b[1], inputs: b[2] || "", label: `예제 ${n} 따라 치기` });
+    document.querySelectorAll(".ex.cur").forEach(el => el.classList.remove("cur")); t.closest(".ex").classList.add("cur");
+  }
+  if(c) lessonIde.set({ key: `${x.id}-ch`, chal: x.ch, chalId: x.id, inputs: x.ch.inputs || "", label: "도전 과제" });
+  if(t || c){
+    if(innerWidth <= 1100) $("lessonIde").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => lessonIde.code.focus({ preventScroll: true }), 60);
+  }
+});
+
+/* ================= 내 실습장 ================= */
+let curSnip = "free";
+const labIde = new IDE($("labIde"), ide => {
+  if(curSnip === "free"){ ls.set(`d-${me}-free`, ide.code.value); ls.set(`di-${me}-free`, ide.inputs.value); return; }
+  const s = snips.find(y => y.id === curSnip); if(!s) return;
+  s.code = ide.code.value; s.inputs = ide.inputs.value; saveSnip(s); renderSnipList();
+});
+function renderSnipList(){
+  $("snipList").innerHTML = `<li><button data-snip="free" class="${curSnip === "free" ? "on" : ""}">자유 실습<small>저장 이름 없이 연습</small></button></li>` +
+    snips.map(s => `<li><button data-snip="${esc(s.id)}" class="${s.id === curSnip ? "on" : ""}">${esc(s.title || "제목 없음")}<small>${ago(s.at)} · ${(s.code || "").split("\n").length}줄</small></button></li>`).join("");
+}
+function openSnip(id){
+  curSnip = snips.some(s => s.id === id) ? id : "free";
+  const s = snips.find(y => y.id === curSnip);
+  if(s){
+    $("snipBar").innerHTML = `<input id="snipTitle" maxlength="40" aria-label="예제 이름" placeholder="예제 이름"><button class="danger" id="snipDel">삭제</button>`;
+    $("snipTitle").value = s.title || "";
+    $("snipTitle").oninput = () => { s.title = $("snipTitle").value; saveSnip(s); renderSnipList(); };
+    let arm = false;
+    $("snipDel").onclick = () => { if(!arm){ arm = true; $("snipDel").textContent = "정말 삭제?"; setTimeout(() => { arm = false; if($("snipDel")) $("snipDel").textContent = "삭제"; }, 2500); return; } delSnip(s.id); openSnip("free"); toast("예제를 삭제했어요."); };
+    labIde.set({ key: "snip-" + s.id, label: "내 예제" }, s.code || "", s.inputs || "");
+  } else {
+    $("snipBar").innerHTML = `<h1>실습실</h1>`;
+    labIde.set({ key: "free", label: "자유 실습" }, ls.get(`d-${me}-free`, ""), ls.get(`di-${me}-free`, ""));
+  }
+  renderSnipList();
+}
+$("snipList").onclick = e => { const b = e.target.closest("[data-snip]"); if(b) openSnip(b.dataset.snip); };
+$("newSnip").onclick = () => {
+  if(!me){ $("who").click(); return; }
+  const s = { id: rid(), title: `내 예제 ${snips.length + 1}`, code: "", inputs: "", at: Date.now() };
+  snips.unshift(s); saveSnip(s, true); saveProf(); openSnip(s.id);
+  setTimeout(() => { $("snipTitle").select(); $("snipTitle").focus(); }, 30);
+};
+
+/* ================= 타자 연습 ================= */
+const LV = [
+  { n: "1단계 · 키워드", size: 15, words: true, items: "print input if elif else for while in range def return import True False None and or not break continue len int str list append pass".split(" ") },
+  { n: "2단계 · 기호", size: 12, items: ["()", "[]", "{}", "a == b", "x != 0", "n >= 10", "i += 1", "# memo", 'print("")', "nums[0]", "d['key']", "a ** 2", "7 // 2", "7 % 2", "x <= y", "{'a': 1}", "(a + b) * c", "s[1:3]"] },
+  { n: "3단계 · 영단어 이름", size: 15, words: true, items: "name age score total count number student answer result hello world apple banana school friend game level point price menu guess tries".split(" ") },
+  { n: "4단계 · 코드 한 줄", size: 10, items: ['print("Hello, World!")', 'name = input("Name: ")', "for i in range(10):", "if score >= 90:", "total = total + i", 'fruits = ["apple", "banana"]', "def add(a, b):", "return a + b", "while count < 5:", 'print(f"Hi, {name}!")', "import random", "n = random.randint(1, 6)", "nums.append(7)", "age = int(input())", "elif n % 2 == 0:"] }
+];
+let T = null;
+const tin = $("tin");
+const bestOf = lv => (prof?.typing?.[lv]) || ls.get("best", {})[lv] || 0;
+$("lv").innerHTML = LV.map((l, i) => `<button data-lv="${i}">${l.n}</button>`).join("");
+$("lv").onclick = e => { const b = e.target.closest("[data-lv]"); if(b) startTyping(+b.dataset.lv); };
+function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startTyping(lv){
+  const l = LV[lv];
+  T = { lv, list: shuffle(l.items).slice(0, l.size), i: 0, ok: 0, all: 0, t0: 0 };
+  [...$("lv").children].forEach((b, i) => b.classList.toggle("on", i === lv));
+  $("tres").hidden = true; tin.disabled = false; tin.value = "";
+  $("sBest").textContent = bestOf(lv) || "-";
+  drawTyping(); tin.focus();
+}
+function drawTyping(){
+  const tg = T.list[T.i] || "", v = tin.value;
+  let h = "";
+  for(let k = 0; k < tg.length; k++){
+    const cls = k < v.length ? (v[k] === tg[k] ? "g" : "r") : "w";
+    h += `<span class="${cls}${k === v.length ? " cur" : ""}">${esc(tg[k] === " " && cls === "r" ? "·" : tg[k])}</span>`;
+  }
+  if(v.length >= tg.length) h += '<span class="cur"> </span>';
+  $("target").innerHTML = h;
+  $("next").innerHTML = `<span>다음</span>` + T.list.slice(T.i + 1, T.i + 4).map(x => `<span>${esc(x)}</span>`).join("");
+  $("sCnt").textContent = `${T.i}/${T.list.length}`;
+  $("tbar").style.width = (T.i / T.list.length * 100) + "%";
+  stats();
+}
+function stats(){
+  if(!T) return;
+  let ok = T.ok, all = T.all; const tg = T.list[T.i] || "", v = tin.value;
+  for(let k = 0; k < v.length; k++){ all++; if(v[k] === tg[k]) ok++; }
+  const min = T.t0 ? (Date.now() - T.t0) / 60000 : 0;
+  $("sCpm").textContent = min > 0.02 ? Math.round(ok / min) : 0;
+  $("sAcc").textContent = all ? Math.round(ok / all * 100) + "%" : "100%";
+}
+tin.addEventListener("input", () => {
+  if(!T) startTyping(0);
+  if(!T.t0 && tin.value) T.t0 = Date.now();
+  $("imeWarn").hidden = !/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(tin.value);
+  drawTyping();
+});
+tin.addEventListener("keydown", e => {
+  if(!T || e.isComposing) return;
+  const submit = e.key === "Enter" || (e.key === " " && LV[T.lv].words);
+  if(!submit) return;
+  e.preventDefault();
+  if(!tin.value) return;
+  const tg = T.list[T.i], v = tin.value;
+  for(let k = 0; k < Math.max(tg.length, v.length); k++){ T.all++; if(v[k] === tg[k]) T.ok++; }
+  T.i++; tin.value = "";
+  if(T.i >= T.list.length) endTyping(); else drawTyping();
+});
+function endTyping(){
+  const min = (Date.now() - T.t0) / 60000, cpm = Math.round(T.ok / min), acc = Math.round(T.ok / T.all * 100);
+  const isBest = acc >= 80 && cpm > bestOf(T.lv);
+  if(isBest){ const b = ls.get("best", {}); b[T.lv] = cpm; ls.set("best", b); if(prof){ prof.typing[T.lv] = cpm; saveProf(); } }
+  $("sCpm").textContent = cpm; $("sAcc").textContent = acc + "%"; $("sCnt").textContent = `${T.list.length}/${T.list.length}`; $("tbar").style.width = "100%";
+  $("sBest").textContent = bestOf(T.lv) || "-";
+  $("target").innerHTML = '<span class="g">완료!</span>'; $("next").innerHTML = ""; tin.disabled = true;
+  const msg = acc < 80 ? "정확도가 80% 이상이어야 기록이 저장돼요. 천천히 정확하게 쳐 보세요." : isBest ? "새 최고 기록이에요!" : "잘했어요! 한 번 더 도전해 볼까요?";
+  $("tres").hidden = false;
+  $("tres").innerHTML = `<h2>${LV[T.lv].n} 결과</h2><div class="big"><div><b>${cpm}</b>타/분</div><div><b>${acc}%</b>정확도</div><div><b>${Math.round(min * 60)}초</b>걸린 시간</div></div><p>${msg}</p><div class="btns"><button class="pri" id="again">다시 하기</button>${T.lv < LV.length - 1 ? '<button id="nextLv">다음 단계 ›</button>' : ""}</div>`;
+  $("again").onclick = () => startTyping(T.lv);
+  if($("nextLv")) $("nextLv").onclick = () => startTyping(T.lv + 1);
+}
+setInterval(() => { if(T && T.t0 && T.i < T.list.length && location.hash === "#typing") stats(); }, 500);
+
+/* ================= 선생님 화면 ================= */
+let students = [], selStu = null, stuSub = false, tab = "prog";
+document.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if(!b) return; tab = b.dataset.tab; renderTeacher(); };
+function tnote(){
+  const n = $("tchNote");
+  if(!db){ n.hidden = false; n.textContent = dbState === "wait" ? "서버에 연결하는 중이에요…" : "서버 저장소에 연결되지 않았어요. claude.ai에 로그인한 상태에서 열어야 학생 진도와 레슨 관리를 쓸 수 있어요."; return false; }
+  if(!canEdit){ n.hidden = false; n.textContent = "이 화면은 페이지 주인(선생님)과 편집 권한이 있는 사람만 쓸 수 있어요."; return false; }
+  n.hidden = true; return true;
+}
+function subStudents(){
+  if(stuSub || !db || !canEdit) return; stuSub = true;
+  try{
+    db.collection("students").onSnapshot(qs => {
+      students = qs.docs.map(d => d.data()).filter(s => s && s.nick);
+      if(location.hash === "#teacher") renderProg();
+    }, () => { stuSub = false; });
+  }catch(e){ stuSub = false; }
+}
+function stuStats(s){
+  const ids = new Set(LESSONS.map(x => x.id)), chs = LESSONS.filter(x => x.ch);
+  const seen = Object.keys(s.seen || {}).filter(i => ids.has(i)).length, done = chs.filter(x => s.done?.[x.id]).length;
+  return { seen, done, pct: Math.round(seen / LESSONS.length * 100), cpct: chs.length ? Math.round(done / chs.length * 100) : 0, chTotal: chs.length };
+}
+function renderProg(){
+  const q = $("tSearch").value.trim().toLowerCase(), sort = $("tSort").value;
+  let rows = students.map(s => ({ s, st: stuStats(s) }));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  $("kN").textContent = rows.length;
+  $("kAvg").textContent = rows.length ? Math.round(rows.reduce((a, r) => a + r.st.pct, 0) / rows.length) + "%" : "0%";
+  $("kCh").textContent = rows.length ? Math.round(rows.reduce((a, r) => a + r.st.cpct, 0) / rows.length) + "%" : "0%";
+  $("kToday").textContent = rows.filter(r => (r.s.at || 0) >= +today).length;
+  if(q) rows = rows.filter(r => r.s.nick.toLowerCase().includes(q));
+  rows.sort(sort === "prog" ? (a, b) => b.st.pct - a.st.pct : sort === "low" ? (a, b) => a.st.pct - b.st.pct : sort === "at" ? (a, b) => (b.s.at || 0) - (a.s.at || 0) : (a, b) => a.s.nick.localeCompare(b.s.nick, "ko"));
+  const lname = id => { const x = LESSONS.find(y => y.id === id); return x ? x.t : "-"; };
+  const bar = p => `<div class="pbar"><div class="track"><div class="fill" style="width:${p}%"></div></div><b>${p}%</b></div>`;
+  $("tBody").innerHTML = rows.length ? rows.map(({ s, st }) => `<tr data-stu="${esc(s.id)}" class="${s.id === selStu ? "on" : ""}"><td><b>${esc(s.nick)}</b></td><td>${bar(st.pct)}</td><td>${st.done}/${st.chTotal}</td><td>${esc(lname(s.last))}</td><td>${ago(s.at)}</td><td>${Number(s.snips) || 0}개</td><td>${Math.max(0, ...Object.values(s.typing || {}).map(Number).filter(n => n > 0)) || "-"}</td></tr>`).join("")
+    : `<tr><td colspan="7" style="color:var(--mute);cursor:default">${students.length ? "검색 결과가 없어요." : "아직 들어온 학생이 없어요. 학생들이 닉네임으로 들어오면 여기에 나타나요."}</td></tr>`;
+  if(selStu) renderDetail();
+}
+$("tSearch").oninput = renderProg; $("tSort").onchange = renderProg;
+$("tBody").onclick = e => { const r = e.target.closest("[data-stu]"); if(!r) return; selStu = r.dataset.stu; renderProg(); $("tDetail").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+$("tCopy").onclick = async () => {
+  const lines = [["닉네임", "학습 진도(%)", "도전 과제", "마지막 활동"].join("\t")].concat(students.map(s => { const st = stuStats(s); return [s.nick, st.pct, `${st.done}/${st.chTotal}`, s.at ? new Date(s.at).toLocaleString("ko-KR") : "-"].join("\t"); }));
+  try{ await navigator.clipboard.writeText(lines.join("\n")); toast("표를 복사했어요. 스프레드시트에 붙여넣으세요."); }catch(e){ toast("복사가 막혀 있어요."); }
+};
+async function renderDetail(){
+  const s = students.find(x => x.id === selStu), d = $("tDetail");
+  if(!s){ d.hidden = true; return; }
+  const st = stuStats(s);
+  d.hidden = false;
+  d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">${esc(s.nick)}</h2><span><button id="dClose">닫기</button> <button class="danger" id="dDel">학생 기록 삭제</button></span></div>
+    <p style="color:var(--mute)">학습 진도 ${st.pct}% · 도전 과제 ${st.done}/${st.chTotal} · 마지막 활동 ${ago(s.at)}</p>
+    <div style="font-size:13px;color:var(--mute)">파란 테두리 = 읽음, 초록 = 도전 과제 완료</div>
+    ${UNITLIST.map(u => { const arr = LESSONS.filter(x => x.unit === u); return arr.length ? `<div class="unit" style="margin:12px 0 0">${esc(u)}</div><div class="chips">${arr.map(x => `<span class="${s.done?.[x.id] ? "d" : s.seen?.[x.id] ? "s" : ""}">${esc(x.t)}</span>`).join("")}</div>` : ""; }).join("")}
+    <h3 style="margin-top:16px">내가 만든 예제</h3><div id="dSnips" style="color:var(--mute)">불러오는 중…</div>`;
+  $("dClose").onclick = () => { selStu = null; d.hidden = true; renderProg(); };
+  let arm = false;
+  $("dDel").onclick = async () => {
+    if(!arm){ arm = true; $("dDel").textContent = "정말 삭제할까요?"; setTimeout(() => { arm = false; if($("dDel")) $("dDel").textContent = "학생 기록 삭제"; }, 2500); return; }
+    try{ await db.doc("students/" + s.id).delete(); selStu = null; d.hidden = true; toast("학생 기록을 삭제했어요."); }catch(e){ toast("삭제하지 못했어요."); }
+  };
+  try{
+    const qs = await db.collection(`students/${s.id}/snips`).get();
+    if(selStu !== s.id) return;
+    const list = qs.docs.map(x => x.data()).filter(Boolean).sort((a, b) => (b.at || 0) - (a.at || 0));
+    $("dSnips").innerHTML = list.length ? list.map(sn => `<div class="snipview"><h3>${esc(sn.title || "제목 없음")} <small style="color:var(--mute);font-weight:400">${ago(sn.at)}</small></h3><pre>${hl(sn.code || "")}</pre></div>`).join("") : "아직 만든 예제가 없어요.";
+  }catch(e){ $("dSnips").textContent = "예제를 불러오지 못했어요."; }
+}
+
+/* 레슨 관리 */
+let editing = null;
+function renderLesAdmin(){
+  $("lesList").innerHTML = custom.length ? custom.slice().sort((a, b) => (a.at || 0) - (b.at || 0)).map(c => `<li><span><b>${esc(c.t)}</b><small>${esc(c.unit)}</small></span><span><a href="#lesson-${esc(c.id)}">보기</a> <button data-edit="${esc(c.id)}">수정</button> <button class="danger" data-del="${esc(c.id)}">삭제</button></span></li>`).join("") : `<li style="color:var(--mute)">아직 추가한 레슨이 없어요.</li>`;
+}
+function fillUnitSel(sel){
+  $("fU").innerHTML = UNITLIST.map(u => `<option>${esc(u)}</option>`).join("") + `<option value="__new">＋ 새 단원 만들기</option>`;
+  $("fU").value = sel || UNITLIST[0]; fillAfter();
+}
+function fillAfter(sel){
+  const isNew = $("fU").value === "__new"; $("fUNewL").hidden = !isNew;
+  const arr = isNew ? [] : LESSONS.filter(x => x.unit === $("fU").value && x.id !== editing);
+  $("fAfter").innerHTML = `<option value="">단원 맨 끝</option>` + arr.map(x => `<option value="${esc(x.id)}">‘${esc(x.t)}’ 다음</option>`).join("");
+  if(sel !== undefined) $("fAfter").value = sel;
+}
+$("fU").onchange = () => fillAfter();
+function openForm(c){
+  editing = c ? c.id : null;
+  $("lesForm").hidden = false; $("fPreview").hidden = true;
+  $("lesFormT").textContent = c ? "레슨 수정" : "새 레슨";
+  $("fT").value = c?.t || "";
+  fillUnitSel(c?.unit); fillAfter(c?.after || "");
+  $("fUNew").value = "";
+  $("fSrc").value = c?.src ?? "## 배울 내용\n\n여기에 설명을 써요. `print()` 같은 코드 글씨도 쓸 수 있어요.\n\n```\nprint(\"예제 코드\")\n```\n\n> 팁 상자에 들어갈 내용";
+  $("fQ").value = c?.q || ""; $("fE").value = c?.expect || ""; $("fI").value = c?.inputs || "";
+  $("fT").focus();
+}
+function formData(){
+  const unit = $("fU").value === "__new" ? $("fUNew").value.trim() : $("fU").value;
+  return { id: editing || "c-" + rid(), t: $("fT").value.trim(), unit, after: $("fAfter").value, src: $("fSrc").value, q: $("fQ").value.trim(), expect: $("fE").value.trim(), inputs: $("fI").value.trim(), at: editing ? (custom.find(c => c.id === editing)?.at || Date.now()) : Date.now() };
+}
+$("lesNew").onclick = () => openForm(null);
+$("fCancel").onclick = () => { $("lesForm").hidden = true; editing = null; };
+$("fPrev").onclick = () => { const p = $("fPreview"); p.hidden = false; const x = customToLesson(formData()); p.innerHTML = `<p style="color:var(--mute);font-size:13px">미리보기</p>` + lessonHTML(x, -1); p.querySelectorAll("button").forEach(b => b.disabled = true); };
+$("lesForm").onsubmit = async e => {
+  e.preventDefault();
+  if(!db || !canEdit){ toast("선생님(편집 권한) 계정에서만 저장할 수 있어요."); return; }
+  const d = formData();
+  if(!d.t){ toast("레슨 제목을 써 주세요."); return; }
+  if(!d.unit){ toast("새 단원 이름을 써 주세요."); return; }
+  if(d.q && !d.expect){ toast("도전 과제의 정답 출력도 써 주세요."); return; }
+  try{ await db.doc("lessons/" + d.id).set(d); toast("레슨을 저장했어요. 학생 목차에 바로 나타나요."); $("lesForm").hidden = true; editing = null; }
+  catch(err){ toast("저장하지 못했어요. 편집 권한을 확인해 주세요."); }
+};
+$("lesList").onclick = async e => {
+  const ed = e.target.closest("[data-edit]"), dl = e.target.closest("[data-del]");
+  if(ed) openForm(custom.find(c => c.id === ed.dataset.edit));
+  if(dl){
+    if(dl.dataset.arm !== "1"){ dl.dataset.arm = "1"; dl.textContent = "정말 삭제?"; setTimeout(() => { dl.dataset.arm = ""; dl.textContent = "삭제"; }, 2500); return; }
+    try{ await db.doc("lessons/" + dl.dataset.del).delete(); toast("레슨을 삭제했어요."); }catch(err){ toast("삭제하지 못했어요."); }
+  }
+};
+/* 선생님 비밀번호: 코드에 넣지 않고, 선생님만 읽을 수 있는 저장소(config/teacher)에 해시로 보관 */
+let pinOk = false, pinFails = 0, pinLockUntil = 0, pinHash = undefined, pinMode = "check", pinFirst = "";
+try{ pinOk = sessionStorage.getItem("pyk-pin") === "1"; }catch(e){}
+async function sha(v){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("pyclass:" + v));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function loadPin(){
+  try{ const s = await db.doc("config/teacher").get(); pinHash = s.exists ? (s.data().pinHash || "") : ""; }
+  catch(e){ pinHash = null; }
+}
+function pinUI(){
+  const set = pinMode !== "check";
+  $("pinLabel").textContent = pinMode === "check" ? "선생님 비밀번호 4자리를 입력하세요."
+    : pinMode === "confirm" ? "확인을 위해 같은 4자리를 한 번 더 입력하세요."
+    : pinHash ? "새 비밀번호 4자리를 입력하세요." : "처음 사용하시네요. 선생님 비밀번호로 쓸 숫자 4자리를 정하세요.";
+  $("pinBtn").textContent = set ? (pinMode === "confirm" ? "저장하기" : "다음") : "들어가기";
+  $("pinCancel").hidden = !(set && pinHash);
+}
+$("pin").addEventListener("input", () => { $("pin").value = $("pin").value.replace(/\D/g, "").slice(0, 4); $("pinMsg").textContent = ""; });
+$("pinCancel").onclick = () => { pinMode = "check"; pinFirst = ""; $("pinMsg").textContent = ""; renderTeacher(); };
+$("pinGate").onsubmit = async e => {
+  e.preventDefault();
+  const v = $("pin").value; $("pin").value = "";
+  if(v.length !== 4){ $("pinMsg").textContent = "숫자 4자리를 입력하세요."; $("pin").focus(); return; }
+  try{
+    if(pinMode === "set"){ pinFirst = v; pinMode = "confirm"; pinUI(); $("pin").focus(); return; }
+    if(pinMode === "confirm"){
+      if(v !== pinFirst){ pinMode = "set"; pinFirst = ""; pinUI(); $("pinMsg").textContent = "두 번 입력한 숫자가 달라요. 처음부터 다시 정해 주세요."; $("pin").focus(); return; }
+      const h = await sha(v);
+      await db.doc("config/teacher").set({ pinHash: h, at: Date.now() });
+      pinHash = h; pinMode = "check"; pinFirst = ""; pinOk = true; try{ sessionStorage.setItem("pyk-pin", "1"); }catch(err){}
+      toast("선생님 비밀번호를 저장했어요."); renderTeacher(); return;
+    }
+    if(Date.now() < pinLockUntil){ $("pinMsg").textContent = `잠시 후 다시 시도하세요 (${Math.ceil((pinLockUntil - Date.now()) / 1000)}초)`; return; }
+    if(await sha(v) === pinHash){
+      pinOk = true; pinFails = 0; try{ sessionStorage.setItem("pyk-pin", "1"); }catch(err){}
+      renderTeacher();
+    } else {
+      pinFails++; $("pin").focus();
+      if(pinFails >= 5){ pinLockUntil = Date.now() + 30000; pinFails = 0; $("pinMsg").textContent = "5번 틀렸어요. 30초 후에 다시 시도하세요."; }
+      else $("pinMsg").textContent = `비밀번호가 틀렸어요. (${pinFails}/5)`;
+    }
+  }catch(err){ $("pinMsg").textContent = "비밀번호를 확인하지 못했어요. 새로고침 후 다시 시도해 주세요."; }
+};
+$("pinLock").onclick = () => { pinOk = false; try{ sessionStorage.removeItem("pyk-pin"); }catch(e){} renderTeacher(); };
+$("pinChange").onclick = () => { pinOk = false; pinMode = "set"; pinFirst = ""; try{ sessionStorage.removeItem("pyk-pin"); }catch(e){} renderTeacher(); };
+function renderTeacher(){
+  const ok = tnote();
+  if(!ok){ $("pinGate").hidden = true; $("tchBody").hidden = true; return; }
+  if(pinHash === undefined){ $("pinGate").hidden = true; $("tchBody").hidden = true; $("tchNote").hidden = false; $("tchNote").textContent = "확인하는 중이에요…"; loadPin().then(renderTeacher); return; }
+  if(pinHash === null){ $("pinGate").hidden = true; $("tchBody").hidden = true; $("tchNote").hidden = false; $("tchNote").textContent = "비밀번호 정보를 불러오지 못했어요. 새로고침해 주세요."; return; }
+  if(!pinHash && pinMode === "check"){ pinMode = "set"; pinOk = false; }
+  $("pinGate").hidden = pinOk; $("tchBody").hidden = !pinOk;
+  if(!pinOk){ pinUI(); setTimeout(() => $("pin").focus(), 50); return; }
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $("tp-prog").hidden = tab !== "prog"; $("tp-les").hidden = tab !== "les";
+  subStudents();
+  if(tab === "prog") renderProg(); else renderLesAdmin();
+}
+
+/* ================= 라우팅 ================= */
+let view = "home";
+function route(){
+  const h = location.hash.slice(1) || "home";
+  view = h.startsWith("lesson-") ? "learn" : h === "lab" ? "lab" : h === "typing" ? "type" : h === "teacher" ? "teacher" : "home";
+  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== "v-" + view);
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === view));
+  if(view !== "learn") curLesson = null;
+  if(view === "home"){ renderHome(); scrollTo(0, 0); }
+  if(view === "learn") renderLesson(h.slice(7));
+  if(view === "lab"){ openSnip(curSnip); scrollTo(0, 0); }
+  if(view === "type"){ if(!T) startTyping(0); else tin.focus(); scrollTo(0, 0); }
+  if(view === "teacher"){ renderTeacher(); scrollTo(0, 0); }
+}
+function refresh(){
+  if(view === "home") renderHome();
+  if(view === "learn" && curLesson){ renderSide(); const x = LESSONS.find(y => y.id === curLesson); const chh = document.querySelector(".chal h2"); if(x && chh) chh.textContent = "도전 과제 " + (isDone(x.id) ? "✓ 완료" : ""); }
+  if(view === "lab") renderSnipList();
+  if(view === "teacher") renderTeacher();
+}
+addEventListener("hashchange", route);
+
+/* ================= 진도 코드 (계정 없이 진도 모으기) ================= */
+const b64u = str => btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s2 => new TextDecoder().decode(Uint8Array.from(atob(s2.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)));
+const chk = s2 => { let h = 5381; for(const ch of s2) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return (h % 65536).toString(16).padStart(4, "0"); };
+const toHex = flags => { let out = ""; for(let i = 0; i < flags.length; i += 4){ let v = 0; for(let j = 0; j < 4; j++) v = v * 2 + (flags[i + j] ? 1 : 0); out += v.toString(16); } return out; };
+const fromHex = (hex, n) => { const f = []; for(const ch of hex) { const v = parseInt(ch, 16); for(let j = 3; j >= 0; j--) f.push((v >> j) & 1); } return f.slice(0, n); };
+function encodeProgress(){
+  const p = prof || blankProf(me), cust = m => Object.keys(m || {}).filter(id => id.startsWith("c-")).map(id => id.slice(2)).join("~");
+  const typ = LV.map((l, i) => p.typing?.[i] || 0).join("_");
+  const body = [b64u(me), toHex(BUILT.map(x => p.seen[x.id])), toHex(BUILT.map(x => p.done[x.id])), cust(p.seen), cust(p.done), typ, Math.floor(Date.now() / 60000).toString(36)].join(".");
+  return "PY1." + body + "." + chk(body);
+}
+function decodeProgress(code){
+  const parts = code.split("."); if(parts.length !== 9 || parts[0] !== "PY1") return null;
+  const body = parts.slice(1, 8).join("."); if(chk(body) !== parts[8]) return null;
+  try{
+    const [nb, sh, dh, cs, cd, typ, ts] = parts.slice(1, 8);
+    const at = parseInt(ts, 36) * 60000, nick = unb64u(nb).trim(); if(!nick) return null;
+    const p = blankProf(nick); p.at = at;
+    const sf = fromHex(sh, BUILT.length), df = fromHex(dh, BUILT.length);
+    BUILT.forEach((x, i) => { if(sf[i]) p.seen[x.id] = at; if(df[i]) p.done[x.id] = at; });
+    (cs ? cs.split("~") : []).forEach(id => p.seen["c-" + id] = at);
+    (cd ? cd.split("~") : []).forEach(id => p.done["c-" + id] = at);
+    (typ ? typ.split("_") : []).forEach((v, i) => { if(+v > 0) p.typing[i] = +v; });
+    return p;
+  }catch(e){ return null; }
+}
+function openSend(){
+  if(!me){ $("who").click(); return; }
+  const c = counts();
+  $("sendCode").value = encodeProgress();
+  $("sendSum").textContent = `${me} · 학습 진도 ${Math.round(c.seen / c.total * 100)}% · 도전 과제 ${c.chDone}/${c.chTotal}`;
+  $("sendOv").hidden = false; $("sendCode").select();
+}
+$("sendBtn").onclick = openSend;
+$("sendClose").onclick = () => $("sendOv").hidden = true;
+$("sendCopy").onclick = async () => {
+  try{ await navigator.clipboard.writeText($("sendCode").value); toast("진도 코드를 복사했어요. 선생님께 보내 주세요!"); }
+  catch(e){ $("sendCode").select(); toast("코드가 선택돼 있어요. Ctrl+C로 복사하세요."); }
+};
+$("impGo").onclick = async () => {
+  if(!db || !canEdit){ toast("선생님 계정에서만 넣을 수 있어요."); return; }
+  const codes = [...new Set($("impText").value.match(/PY1\.[A-Za-z0-9_\-.~]+/g) || [])].map(x => x.replace(/\.+$/, ""));
+  if(!codes.length){ $("impMsg").textContent = "진도 코드를 찾지 못했어요."; return; }
+  let ok = 0, bad = 0; $("impGo").disabled = true;
+  for(const code of codes){
+    const p = decodeProgress(code); if(!p){ bad++; continue; }
+    const id = uidOf(p.nick), old = students.find(x => x.id === id);
+    const m = old ? mergeProf(p, old) : p;
+    try{ await db.doc("students/" + id).set({ ...m, id, nick: p.nick, snips: Number(old?.snips) || 0, via: "code" }); ok++; }catch(e){ bad++; }
+    $("impMsg").textContent = `넣는 중… ${ok + bad}/${codes.length}`;
+  }
+  $("impGo").disabled = false;
+  $("impMsg").textContent = `${ok}명 반영${bad ? `, ${bad}개는 잘못된 코드예요` : ""}.`;
+  if(ok) $("impText").value = "";
+};
+
+/* ================= 진도 모으기 안내 ================= */
+let canWrite = null, syncClosed = false;
+try{ syncClosed = sessionStorage.getItem("pyk-syncx") === "1"; }catch(e){}
+function syncBar(){
+  const local = !canEdit && me && (!db || dbState === "local" || canWrite === false);
+  const show = local && !syncClosed;
+  $("syncBar").hidden = !show;
+  $("syncTxt").textContent = show ? "진도는 이 기기에 저장돼요. 수업이 끝나면 ‘진도 보내기’로 진도 코드를 선생님께 보내 주세요." : "";
+  $("syncLink").hidden = !show;
+}
+$("syncLink").onclick = e => { e.preventDefault(); openSend(); };
+$("syncX").onclick = () => { syncClosed = true; try{ sessionStorage.setItem("pyk-syncx", "1"); }catch(e){} syncBar(); };
+
+/* ================= 서버 연결 ================= */
+(async () => {
+  const timer = setTimeout(() => { if(!db){ dbState = "local"; whoLabel(); if(view === "teacher") renderTeacher(); } }, 10000);
+  try{ db = await window.claude?.use?.("db"); }catch(e){ db = null; }
+  clearTimeout(timer);
+  if(!db){ dbState = "local"; whoLabel(); if(view === "teacher") renderTeacher(); }
+  else {
+    dbState = me ? "wait" : "ok"; whoLabel();
+    try{
+      db.collection("lessons").onSnapshot(qs => {
+        custom = qs.docs.map(d => d.data()).filter(c => c && c.id && c.t);
+        rebuild();
+        if(view === "learn" && curLesson && LESSONS.find(x => x.id === curLesson)?.custom) renderLesson(curLesson);
+        refresh();
+      }, () => {});
+    }catch(e){}
+    if(me) syncRemote();
+  }
+  try{ user = await window.claude?.use?.("user"); canEdit = !!(await user?.canEdit?.()); }catch(e){ canEdit = false; }
+  try{ const w = await user?.can?.("data.write"); canWrite = w === undefined ? null : w; }catch(e){ canWrite = null; }
+  $("navTeacher").hidden = !canEdit; $("asTeacher").hidden = !canEdit;
+  whoLabel();
+  if(view === "teacher") renderTeacher();
+})();
+
+/* ================= 시작 ================= */
+if(me) { prof = mergeProf(ls.get("p-" + me, blankProf(me)), blankProf(me)); snips = ls.get("s-" + me, []); }
+else $("login").hidden = false;
+whoLabel();
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({ a: lessonIde.code.value, ak: lessonIde.ctx.key, b: labIde.code.value, bk: labIde.ctx.key }));
+const start = d => {
+  route();
+  if(d && d.ak && d.ak === lessonIde.ctx.key && d.a){ lessonIde.code.value = d.a; lessonIde.syncGut(); }
+  if(d && d.bk && d.bk === labIde.ctx.key && d.b){ labIde.code.value = d.b; labIde.syncGut(); }
+};
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
