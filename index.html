@@ -53,7 +53,7 @@ pre,.scroll{overflow-x:auto}code,pre{font-family:var(--mono)}
     <a href="#lesson-intro" data-nav="learn">파이썬 튜토리얼</a>
     <a href="#lab" data-nav="lab">실습실</a>
     <a href="#typing" data-nav="type">타자 연습</a>
-    <a href="#teacher" data-nav="teacher" id="navTeacher" hidden>선생님</a>
+    <a href="#teacher" data-nav="teacher" id="navTeacher">선생님</a>
   </nav>
   <button id="who" title="닉네임 바꾸기">로그인</button>
 </header>
@@ -83,7 +83,7 @@ pre,.scroll{overflow-x:auto}code,pre{font-family:var(--mono)}
     <p>선생님이 정한 규칙대로 입력하세요. 예) <b>2-15 민준</b>. 같은 닉네임으로 다시 들어오면 진도와 내 예제가 이어져요.</p>
     <form id="lf"><input id="nick" maxlength="16" placeholder="닉네임" autocomplete="off" aria-label="닉네임"><button class="pri">시작하기</button></form>
     <div id="lmsg"></div>
-    <button id="asTeacher" hidden>선생님 화면으로 가기</button>
+    <button id="asTeacher">선생님이세요? 선생님 화면으로 가기</button>
   </div>
 </div>
 
@@ -1422,10 +1422,13 @@ setInterval(() => { if(T && T.t0 && T.i < T.list.length && location.hash === "#t
 /* ================= 선생님 화면 ================= */
 let students = [], selStu = null, stuSub = false, tab = "prog";
 document.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if(!b) return; tab = b.dataset.tab; renderTeacher(); };
+const ARTIFACT_URL = "https://claude.ai/artifact/FERuybNsW411vkBQUociSg";
 function tnote(){
-  const n = $("tchNote");
-  if(!db){ n.hidden = false; n.textContent = dbState === "wait" ? "서버에 연결하는 중이에요…" : "서버 저장소에 연결되지 않았어요. claude.ai에 로그인한 상태에서 열어야 학생 진도와 레슨 관리를 쓸 수 있어요."; return false; }
-  if(!canEdit){ n.hidden = false; n.textContent = "이 화면은 페이지 주인(선생님)과 편집 권한이 있는 사람만 쓸 수 있어요."; return false; }
+  const n = $("tchNote"), open = `<br><a href="${ARTIFACT_URL}" target="_blank" rel="noopener" style="color:var(--link);font-weight:700">선생님 계정으로 이 사이트를 새 탭에서 열기 ›</a>`;
+  if(!db && dbState === "wait"){ n.hidden = false; n.textContent = "서버에 연결하는 중이에요… (최대 10초)"; return false; }
+  if(!db){ n.hidden = false; n.innerHTML = (window.claude ? "이 창에서는 선생님 저장소에 연결되지 않았어요. claude.ai에 로그인한 선생님 계정으로 사이트 주소를 직접 열어 주세요." : "선생님 화면은 claude.ai에서만 열려요. 학생 진도표와 레슨 관리는 선생님 claude.ai 계정에 저장되기 때문이에요.") + open; return false; }
+  if(!userChecked){ n.hidden = false; n.textContent = "선생님 권한을 확인하는 중이에요…"; return false; }
+  if(!canEdit){ n.hidden = false; n.innerHTML = "이 화면은 선생님(페이지 주인이나 편집 권한이 있는 사람)만 쓸 수 있어요. 선생님이라면 claude.ai에 로그인한 뒤 열어 주세요." + open; return false; }
   n.hidden = true; return true;
 }
 function subStudents(){
@@ -1681,7 +1684,7 @@ $("impGo").onclick = async () => {
 };
 
 /* ================= 진도 모으기 안내 ================= */
-let canWrite = null, syncClosed = false;
+let canWrite = null, syncClosed = false, userChecked = false;
 try{ syncClosed = sessionStorage.getItem("pyk-syncx") === "1"; }catch(e){}
 function syncBar(){
   const local = !canEdit && me && (!db || dbState === "local" || canWrite === false);
@@ -1711,9 +1714,11 @@ $("syncX").onclick = () => { syncClosed = true; try{ sessionStorage.setItem("pyk
     }catch(e){}
     if(me) syncRemote();
   }
+})();
+(async () => {
   try{ user = await window.claude?.use?.("user"); canEdit = !!(await user?.canEdit?.()); }catch(e){ canEdit = false; }
   try{ const w = await user?.can?.("data.write"); canWrite = w === undefined ? null : w; }catch(e){ canWrite = null; }
-  $("navTeacher").hidden = !canEdit; $("asTeacher").hidden = !canEdit;
+  userChecked = true;
   whoLabel();
   if(view === "teacher") renderTeacher();
 })();
