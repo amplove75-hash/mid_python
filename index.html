@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>중학생 파이썬 교실</title>
-<meta name="claude:search" content="중학생 수업용 파이썬 튜토리얼 사이트로, 왼쪽 레슨 목차, 가운데 레슨 설명, 오른쪽 실습 에디터가 나란히 있어 읽으면서 바로 코드를 입력하고 실행합니다. 학생은 닉네임으로 들어와 진도와 자기만의 실습 예제를 저장하고 진도 코드로 선생님께 진도를 보내며, 비밀번호로 잠긴 선생님 화면에서 학생별 진도율을 보고 새 레슨을 추가할 수 있습니다. HTML·CSS·자바스크립트를 직접 쳐서 바로 실행해 보는 웹 실습실도 있습니다. 예제는 복사할 수 없고, 영어 타자 연습 메뉴도 있습니다. W3Schools와 비슷한 파이썬 블루와 옐로 색의 온라인 코딩 교재입니다.">
+<meta name="claude:search" content="중학생 수업용 파이썬 튜토리얼 사이트로, 왼쪽 레슨 목차, 가운데 레슨 설명, 오른쪽 실습 에디터가 나란히 있어 읽으면서 바로 코드를 입력하고 실행합니다. 학생은 닉네임으로 들어와 진도와 자기만의 실습 예제를 저장하고 진도 코드로 선생님께 진도를 보내며, 비밀번호로 잠긴 선생님 화면에서 학생별 진도율을 보고 새 레슨을 추가할 수 있습니다. HTML·CSS·자바스크립트를 직접 쳐서, 또는 복사한 코드를 붙여넣어 바로 실행해 보는 웹 실습실도 있습니다. 예제는 복사할 수 없고, 영어 타자 연습 메뉴도 있습니다. W3Schools와 비슷한 파이썬 블루와 옐로 색의 온라인 코딩 교재입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
 <style>
@@ -348,17 +348,32 @@ textarea.wcode::placeholder{color:#5f7488}
 .webgrid.big #webFrame{height:70vh}
 #webCon{background:#0b1218;color:#d8e6f2;border-radius:10px;padding:10px 14px;margin:10px 0 0;font:14px/1.55 var(--mono);min-height:90px;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 #webCon .e{color:#ff8f8f}#webCon .w{color:#ffd43b}#webCon .sys{color:#7f93a6}
+.wmode{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+.wmode button{border:0;background:transparent;min-height:38px;font-weight:700;color:var(--mute);border-radius:8px}
+.wmode button.on{background:var(--blue);color:#fff}
+textarea.wpaste{flex:1;min-height:460px;resize:vertical;border:0;border-radius:0;outline:0;background:transparent;color:#e6edf3;font:15px/1.6 var(--mono);padding:12px 12px 12px 6px;white-space:pre;overflow:auto;tab-size:2}
+textarea.wpaste::placeholder{color:#5f7488}
 @media(max-width:900px){.webgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="v-web" class="view" hidden>
   <div class="web">
     <div class="webtop">
       <h1>웹 실습실 <small style="font-size:15px;font-weight:500;color:var(--mute)">HTML · CSS · JavaScript</small></h1>
+      <div class="wmode" id="wmode" role="tablist"><button data-m="type" class="on">직접 입력</button><button data-m="paste">붙여넣어 실행</button></div>
       <select id="webEx" aria-label="예제 고르기"></select>
       <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="webAuto" style="min-height:auto;width:18px;height:18px"> 자동 실행</label>
     </div>
     <div class="webgrid" id="webGrid">
-      <section>
+      <section id="wPasteSec" hidden>
+        <div class="wref" style="margin-bottom:10px"><b>복사한 코드를 붙여넣고 실행하세요.</b><br><span style="font-size:14px;color:var(--mute)">HTML 문서 전체(<code>&lt;style&gt;</code>, <code>&lt;script&gt;</code> 포함)를 한 번에 넣으면 돼요. HTML만, 또는 JS만 넣어도 괜찮아요. 이 칸은 붙여넣기가 돼요.</span></div>
+        <div class="wed" style="border-radius:10px"><div class="gut" id="wpgut">1</div><textarea class="wpaste" id="wpaste" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="붙여넣을 코드" placeholder="여기에 코드를 붙여넣으세요 (Ctrl+V)"></textarea></div>
+        <div class="btns">
+          <button class="pri" id="wpRun">▶ 실행 (Ctrl+Enter)</button>
+          <button id="wpWipe">지우기</button>
+          <span id="wpKind" class="pill" style="align-self:center"></span>
+        </div>
+      </section>
+      <section id="wTypeSec">
         <div class="wref" id="webRef" hidden>
           <div class="exh" style="margin:0 0 6px">보고 따라 입력하세요 · 복사할 수 없어요</div>
           <div class="rt" id="webRefTabs"></div>
@@ -1823,7 +1838,38 @@ function wLoadEx(id){
   wBuf = { html: ls.get(wKey("html"), ""), css: ls.get(wKey("css"), ""), js: ls.get(wKey("js"), "") };
   wcode.value = wBuf[wTab] || ""; wPlaceholder(); wSyncGut(); wShowRef();
 }
-function webOpen(){ wLoadEx(wEx); if(!$("webFrame").srcdoc) webRun(); setTimeout(() => wcode.focus({ preventScroll: true }), 50); }
+let wMode = ls.get("web-mode", "type");
+const wpaste = $("wpaste"), wpgut = $("wpgut");
+function wpSyncGut(){ const n = wpaste.value.split("\n").length; let s2 = ""; for(let i = 1; i <= n; i++) s2 += i + "\n"; wpgut.textContent = s2; wpgut.scrollTop = wpaste.scrollTop; }
+function wpKind(){
+  const t = wpaste.value.trim();
+  $("wpKind").textContent = !t ? "비어 있음" : /<html|<!doctype|<body|<\/?[a-z][\w-]*[\s>]/i.test(t) ? "HTML 문서로 실행" : "JavaScript로 실행";
+}
+function wSetMode(m){
+  wMode = m === "paste" ? "paste" : "type"; ls.set("web-mode", wMode);
+  document.querySelectorAll("#wmode button").forEach(b => b.classList.toggle("on", b.dataset.m === wMode));
+  $("wPasteSec").hidden = wMode !== "paste"; $("wTypeSec").hidden = wMode === "paste";
+  $("webEx").hidden = wMode === "paste";
+  if(wMode === "paste"){ wpaste.value = ls.get(`wp-${me}`, ""); wpSyncGut(); wpKind(); setTimeout(() => wpaste.focus({ preventScroll: true }), 50); }
+  else setTimeout(() => wcode.focus({ preventScroll: true }), 50);
+}
+$("wmode").onclick = e => { const b = e.target.closest("[data-m]"); if(b && b.dataset.m !== wMode){ wSetMode(b.dataset.m); webRun(); } };
+wpaste.addEventListener("scroll", () => wpgut.scrollTop = wpaste.scrollTop);
+wpaste.addEventListener("input", () => {
+  ls.set(`wp-${me}`, wpaste.value); wpSyncGut(); wpKind();
+  if($("webAuto").checked){ clearTimeout(wAutoT); wAutoT = setTimeout(webRun, 900); }
+});
+wpaste.addEventListener("keydown", e => {
+  if(e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); webRun(); }
+  if(e.key === "Tab"){ e.preventDefault(); wpaste.setRangeText("  ", wpaste.selectionStart, wpaste.selectionEnd, "end"); wpaste.dispatchEvent(new Event("input")); }
+});
+$("wpRun").onclick = () => webRun();
+$("wpWipe").onclick = () => {
+  const b = $("wpWipe");
+  if(b.dataset.arm !== "1"){ b.dataset.arm = "1"; b.textContent = "정말 지울까요?"; setTimeout(() => { b.dataset.arm = ""; b.textContent = "지우기"; }, 2500); return; }
+  b.dataset.arm = ""; b.textContent = "지우기"; wpaste.value = ""; wpaste.dispatchEvent(new Event("input")); wpaste.focus();
+};
+function webOpen(){ wLoadEx(wEx); wSetMode(wMode); if(!$("webFrame").srcdoc) webRun(); }
 $("webEx").onchange = () => { wBuf[wTab] = wcode.value; wLoadEx($("webEx").value); webRun(); };
 $("wtabs").onclick = e => { const b = e.target.closest("[data-w]"); if(b) { wSetTab(b.dataset.w); wcode.focus(); } };
 $("webRefTabs").onclick = e => { const b = e.target.closest("[data-wr]"); if(b) { wSetTab(b.dataset.wr); wcode.focus(); } };
@@ -1870,7 +1916,7 @@ addEventListener("message", e => {
   const d = e.data;
   if(!d || d.__web !== wToken || e.source !== $("webFrame").contentWindow) return;
   let m = String(d.m ?? "").slice(0, 2000);
-  if(d.k === "error" && d.line){ const ln = d.line - wOffset; m += ln > 0 ? ` (JS ${ln}번째 줄)` : ""; }
+  if(d.k === "error" && d.line){ const ln = d.line - wOffset; m += ln > 0 ? (wMode === "paste" ? ` (${ln}번째 줄)` : ` (JS ${ln}번째 줄)`) : ""; }
   wLog(d.k, m);
 });
 function webRun(){
@@ -1881,6 +1927,14 @@ function webRun(){
     "window.onerror=function(m,u,l){s('error',[m],l);return true};window.addEventListener('unhandledrejection',function(e){s('error',[String(e.reason)])});" +
     "window.alert=function(m){s('alert',[m])};window.prompt=function(m,d){s('warn',['prompt()는 여기서 쓸 수 없어요. 대신 <input> 입력칸을 써 보세요.']);return d===undefined?null:String(d)};window.confirm=function(){s('warn',['confirm()은 여기서 쓸 수 없어요.']);return false};" +
     "document.addEventListener('submit',function(e){e.preventDefault()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!/^#/.test(a.getAttribute('href'))){e.preventDefault();s('warn',['링크 이동은 결과 화면에서 막혀 있어요.'])}})})();";
+  if(wMode === "paste"){
+    const raw = wpaste.value, isHtml = /<html|<!doctype|<body|<\/?[a-z][\w-]*[\s>]/i.test(raw.trim());
+    const top = '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<script>' + shim + "<\/script>\n" + (isHtml ? "" : "<script>\n");
+    wOffset = top.split("\n").length - 1;
+    wConN = 0; $("webCon").innerHTML = '<span class="sys">실행했어요. console.log() 결과가 여기에 나와요.</span>';
+    $("webFrame").srcdoc = top + raw + (isHtml ? "" : "\n<\/script>");
+    return;
+  }
   const pre = '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<style>body{font-family:system-ui,sans-serif;margin:16px}</style>\n<style>\n' + (wBuf.css || "") + "\n</style>\n<script>" + shim + "<\/script>\n" + (wBuf.html || "") + "\n<script>\n";
   wOffset = pre.split("\n").length - 1;
   wConN = 0; $("webCon").innerHTML = '<span class="sys">실행했어요. console.log() 결과가 여기에 나와요.</span>';
