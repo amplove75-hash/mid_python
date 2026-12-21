@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>중학생 파이썬 교실</title>
-<meta name="claude:search" content="중학생 수업용 파이썬 튜토리얼 사이트로, 왼쪽 레슨 목차, 가운데 레슨 설명, 오른쪽 실습 에디터가 나란히 있어 읽으면서 바로 코드를 입력하고 실행합니다. 학생은 닉네임으로 들어와 진도와 자기만의 실습 예제를 저장하고 진도 코드로 선생님께 진도를 보내며, 비밀번호로 잠긴 선생님 화면에서 학생별 진도율을 보고 새 레슨을 추가할 수 있습니다. 예제는 복사할 수 없고, 영어 타자 연습 메뉴도 있습니다. W3Schools와 비슷한 파이썬 블루와 옐로 색의 온라인 코딩 교재입니다.">
+<meta name="claude:search" content="중학생 수업용 파이썬 튜토리얼 사이트로, 왼쪽 레슨 목차, 가운데 레슨 설명, 오른쪽 실습 에디터가 나란히 있어 읽으면서 바로 코드를 입력하고 실행합니다. 학생은 닉네임으로 들어와 진도와 자기만의 실습 예제를 저장하고 진도 코드로 선생님께 진도를 보내며, 비밀번호로 잠긴 선생님 화면에서 학생별 진도율을 보고 새 레슨을 추가할 수 있습니다. HTML·CSS·자바스크립트를 직접 쳐서 바로 실행해 보는 웹 실습실도 있습니다. 예제는 복사할 수 없고, 영어 타자 연습 메뉴도 있습니다. W3Schools와 비슷한 파이썬 블루와 옐로 색의 온라인 코딩 교재입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
 <style>
@@ -53,6 +53,7 @@ pre,.scroll{overflow-x:auto}code,pre{font-family:var(--mono)}
     <a href="#lesson-intro" data-nav="learn">파이썬 튜토리얼</a>
     <a href="#lab" data-nav="lab">실습실</a>
     <a href="#typing" data-nav="type">타자 연습</a>
+    <a href="#web" data-nav="web">웹 실습</a>
     <a href="#teacher" data-nav="teacher" id="navTeacher">선생님</a>
   </nav>
   <button id="who" title="닉네임 바꾸기">로그인</button>
@@ -315,6 +316,71 @@ pre.out .e{color:#ff8f8f}pre.out .h{color:#ffd43b}pre.out .sys{color:#7f93a6}
       <div class="bar2"><i id="tbar"></i></div>
     </div>
     <div class="result" id="tres" hidden></div>
+  </div>
+</main>
+
+<!-- ============ WEB LAB (HTML·CSS·JS) ============ -->
+<style>
+.web{max-width:1400px;margin:auto;padding:18px 16px 40px}
+.webtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.webtop h1{font-size:clamp(24px,3vw,32px);font-weight:800;margin:0 auto 0 0}
+.webtop select{max-width:260px}
+.webgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.webgrid.big{grid-template-columns:minmax(0,1fr)}
+.wtabs{display:flex;gap:4px;margin-bottom:-2px;position:relative;z-index:1}
+.wtabs button{border-radius:8px 8px 0 0;border:0;background:var(--soft);font-weight:700;font-family:var(--mono);min-width:72px;color:var(--mute)}
+.wtabs button.on{background:var(--code);color:#fff}
+.wtabs button[data-w=html].on{box-shadow:inset 0 3px 0 #ff7a59}.wtabs button[data-w=css].on{box-shadow:inset 0 3px 0 #4da3ff}.wtabs button[data-w=js].on{box-shadow:inset 0 3px 0 var(--yel)}
+.wtabs small{font-weight:400;font-size:11px;margin-left:4px;opacity:.7}
+.wed{display:flex;background:var(--code);border-radius:0 10px 10px 10px;overflow:hidden;border:2px solid transparent}
+.wed:focus-within{border-color:var(--yel)}
+textarea.wcode{flex:1;min-height:380px;resize:vertical;border:0;border-radius:0;outline:0;background:transparent;color:#e6edf3;font:16px/1.65 var(--mono);padding:12px 12px 12px 6px;white-space:pre;overflow:auto;tab-size:2}
+textarea.wcode::placeholder{color:#5f7488}
+.wref{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.wref pre{background:var(--code);color:#e6edf3;padding:10px 12px;border-radius:8px;margin:6px 0 0;font-size:14px;line-height:1.55;max-height:240px;overflow:auto}
+.wref .rt{display:flex;gap:6px;flex-wrap:wrap}
+.wref .rt button{min-height:34px;font:13px var(--mono);padding:0 10px}
+.wref .rt button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pvhead{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.pvhead b{margin-right:auto}
+.pvhead button{min-height:36px;font-size:14px;padding:0 12px}
+#webFrame{display:block;width:100%;height:420px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.webgrid.big #webFrame{height:70vh}
+#webCon{background:#0b1218;color:#d8e6f2;border-radius:10px;padding:10px 14px;margin:10px 0 0;font:14px/1.55 var(--mono);min-height:90px;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+#webCon .e{color:#ff8f8f}#webCon .w{color:#ffd43b}#webCon .sys{color:#7f93a6}
+@media(max-width:900px){.webgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-web" class="view" hidden>
+  <div class="web">
+    <div class="webtop">
+      <h1>웹 실습실 <small style="font-size:15px;font-weight:500;color:var(--mute)">HTML · CSS · JavaScript</small></h1>
+      <select id="webEx" aria-label="예제 고르기"></select>
+      <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="webAuto" style="min-height:auto;width:18px;height:18px"> 자동 실행</label>
+    </div>
+    <div class="webgrid" id="webGrid">
+      <section>
+        <div class="wref" id="webRef" hidden>
+          <div class="exh" style="margin:0 0 6px">보고 따라 입력하세요 · 복사할 수 없어요</div>
+          <div class="rt" id="webRefTabs"></div>
+          <pre class="nocopy" id="webRefCode"></pre>
+        </div>
+        <div class="wtabs" id="wtabs">
+          <button data-w="html" class="on">HTML<small>구조</small></button>
+          <button data-w="css">CSS<small>꾸미기</small></button>
+          <button data-w="js">JS<small>동작</small></button>
+        </div>
+        <div class="wed"><div class="gut" id="wgut">1</div><textarea class="wcode" id="wcode" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="웹 코드 입력"></textarea></div>
+        <div class="btns">
+          <button class="pri" id="webRun">▶ 실행 (Ctrl+Enter)</button>
+          <button id="webWipe">이 칸 지우기</button>
+        </div>
+      </section>
+      <section>
+        <div class="pvhead"><b>결과 화면</b><button id="webBig">크게 보기</button><button id="webClr">콘솔 지우기</button></div>
+        <iframe id="webFrame" title="웹 실습 결과" sandbox="allow-scripts allow-forms"></iframe>
+        <pre id="webCon"><span class="sys">console.log() 결과와 오류가 여기에 나와요.</span></pre>
+      </section>
+    </div>
   </div>
 </main>
 
@@ -955,7 +1021,7 @@ const selInNoCopy = () => { const s = getSelection(); if(!s || !s.rangeCount || 
 ["copy","cut"].forEach(ev => document.addEventListener(ev, e => { if(e.target.closest?.("textarea, input")) return; if(selInNoCopy()){ e.preventDefault(); toast("예제는 복사할 수 없어요. 직접 입력해 보세요!"); } }));
 document.addEventListener("contextmenu", e => { if(e.target.closest(".nocopy, .ex")) e.preventDefault(); });
 document.addEventListener("dragstart", e => { if(e.target.closest?.(".nocopy, .ex")) e.preventDefault(); });
-["paste","drop"].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if(t.classList?.contains("code") || t.id === "tin"){ e.preventDefault(); toast("붙여넣기는 막혀 있어요. 한 글자씩 직접 입력해요!"); } }, true));
+["paste","drop"].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if(t.classList?.contains("code") || t.classList?.contains("wcode") || t.id === "tin"){ e.preventDefault(); toast("붙여넣기는 막혀 있어요. 한 글자씩 직접 입력해요!"); } }, true));
 
 /* ================= 레슨 목록 (기본 + 선생님이 넣은 것) ================= */
 let custom = [];
@@ -1604,11 +1670,229 @@ function renderTeacher(){
   if(tab === "prog") renderProg(); else renderLesAdmin();
 }
 
+/* ================= 웹 실습실 (HTML · CSS · JS) ================= */
+const WEX = [
+{id:"free",t:"직접 만들기 (빈 화면)"},
+{id:"first",t:"예제 1 · 첫 웹 페이지",html:`<h1>안녕하세요!</h1>
+<p>저는 <b>파이썬 교실</b>에서 웹을 배우고 있어요.</p>
+<h2>좋아하는 것</h2>
+<ul>
+  <li>코딩</li>
+  <li>음악</li>
+  <li>축구</li>
+</ul>`},
+{id:"card",t:"예제 2 · CSS로 카드 꾸미기",html:`<div class="card">
+  <h2>김민준</h2>
+  <p>2학년 3반 · 코딩 동아리</p>
+  <button>팔로우</button>
+</div>`,css:`body {
+  background: #eef4fa;
+  font-family: sans-serif;
+}
+.card {
+  width: 240px;
+  margin: 40px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+button {
+  background: #306998;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+}`},
+{id:"counter",t:"예제 3 · 버튼 클릭 카운터",html:`<h1 id="count">0</h1>
+<button id="plus">+1</button>
+<button id="reset">처음으로</button>`,css:`body {
+  text-align: center;
+  font-family: sans-serif;
+}
+#count {
+  font-size: 64px;
+}
+button {
+  font-size: 20px;
+  padding: 8px 16px;
+}`,js:`let count = 0;
+const countText = document.getElementById("count");
+
+document.getElementById("plus").onclick = function () {
+  count = count + 1;
+  countText.textContent = count;
+  console.log("지금 숫자:", count);
+};
+
+document.getElementById("reset").onclick = function () {
+  count = 0;
+  countText.textContent = count;
+};`},
+{id:"hello",t:"예제 4 · 이름 입력하고 인사하기",html:`<h2>이름을 알려 주세요</h2>
+<input id="name" placeholder="이름">
+<button id="hello">인사하기</button>
+<p id="msg"></p>`,css:`body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+#msg {
+  font-size: 24px;
+  color: #306998;
+}`,js:`const nameBox = document.getElementById("name");
+const msg = document.getElementById("msg");
+
+document.getElementById("hello").onclick = function () {
+  const name = nameBox.value;
+  if (name === "") {
+    msg.textContent = "이름을 입력해 주세요!";
+  } else {
+    msg.textContent = name + "님, 반가워요!";
+  }
+};`},
+{id:"color",t:"예제 5 · 클릭하면 색 바꾸기",html:`<div id="box">클릭해 보세요</div>`,css:`#box {
+  width: 200px;
+  height: 200px;
+  margin: 40px auto;
+  background: tomato;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  transition: background 0.3s;
+}`,js:`const colors = ["tomato", "orange", "gold", "seagreen", "royalblue", "purple"];
+let i = 0;
+const box = document.getElementById("box");
+
+box.onclick = function () {
+  i = (i + 1) % colors.length;
+  box.style.background = colors[i];
+  console.log("색:", colors[i]);
+};`},
+{id:"guessweb",t:"예제 6 · 숫자 맞히기 게임",html:`<h2>1~50 숫자 맞히기</h2>
+<input id="guess" type="number">
+<button id="check">확인</button>
+<p id="result">숫자를 입력해 보세요.</p>`,css:`body {
+  font-family: sans-serif;
+  text-align: center;
+}
+input {
+  font-size: 20px;
+  width: 80px;
+}`,js:`const answer = Math.floor(Math.random() * 50) + 1;
+let tries = 0;
+
+document.getElementById("check").onclick = function () {
+  const guess = Number(document.getElementById("guess").value);
+  const result = document.getElementById("result");
+  tries++;
+  if (guess < answer) {
+    result.textContent = "더 큰 수예요! (" + tries + "번째)";
+  } else if (guess > answer) {
+    result.textContent = "더 작은 수예요! (" + tries + "번째)";
+  } else {
+    result.textContent = "정답! " + tries + "번 만에 맞혔어요!";
+  }
+};`}
+];
+const WNAMES = { html: "HTML", css: "CSS", js: "JS" };
+let wEx = ls.get("web-ex", "free"), wTab = "html", wBuf = {}, wToken = "", wOffset = 0, wAutoT = null;
+const wcode = $("wcode"), wgut = $("wgut");
+$("webEx").innerHTML = WEX.map(x => `<option value="${x.id}">${esc(x.t)}</option>`).join("");
+$("webAuto").checked = !!ls.get("web-auto", false);
+const wKey = k => `w-${me}-${wEx}-${k}`;
+function wSyncGut(){ const n = wcode.value.split("\n").length; let s2 = ""; for(let i = 1; i <= n; i++) s2 += i + "\n"; wgut.textContent = s2; wgut.scrollTop = wcode.scrollTop; }
+function wPlaceholder(){ wcode.placeholder = wTab === "html" ? "<h1>여기에 HTML을 직접 입력하세요</h1>" : wTab === "css" ? "h1 {\n  color: tomato;\n}" : "console.log(\"안녕!\");"; }
+function wShowRef(){
+  const ex = WEX.find(x => x.id === wEx);
+  $("webRef").hidden = !ex || ex.id === "free";
+  if($("webRef").hidden) return;
+  $("webRefTabs").innerHTML = ["html", "css", "js"].map(k => `<button data-wr="${k}" class="${k === wTab ? "on" : ""}">${WNAMES[k]}</button>`).join("");
+  $("webRefCode").textContent = ex[wTab] || `(이 예제에는 ${WNAMES[wTab]} 코드가 없어요)`;
+}
+function wSetTab(k){
+  wBuf[wTab] = wcode.value; wTab = k;
+  document.querySelectorAll("#wtabs button").forEach(b => b.classList.toggle("on", b.dataset.w === k));
+  wcode.value = wBuf[k] || ""; wPlaceholder(); wSyncGut(); wShowRef();
+}
+function wLoadEx(id){
+  wEx = WEX.some(x => x.id === id) ? id : "free"; ls.set("web-ex", wEx);
+  $("webEx").value = wEx;
+  wBuf = { html: ls.get(wKey("html"), ""), css: ls.get(wKey("css"), ""), js: ls.get(wKey("js"), "") };
+  wcode.value = wBuf[wTab] || ""; wPlaceholder(); wSyncGut(); wShowRef();
+}
+function webOpen(){ wLoadEx(wEx); if(!$("webFrame").srcdoc) webRun(); setTimeout(() => wcode.focus({ preventScroll: true }), 50); }
+$("webEx").onchange = () => { wBuf[wTab] = wcode.value; wLoadEx($("webEx").value); webRun(); };
+$("wtabs").onclick = e => { const b = e.target.closest("[data-w]"); if(b) { wSetTab(b.dataset.w); wcode.focus(); } };
+$("webRefTabs").onclick = e => { const b = e.target.closest("[data-wr]"); if(b) { wSetTab(b.dataset.wr); wcode.focus(); } };
+$("webAuto").onchange = () => ls.set("web-auto", $("webAuto").checked);
+wcode.addEventListener("scroll", () => wgut.scrollTop = wcode.scrollTop);
+wcode.addEventListener("input", () => {
+  wBuf[wTab] = wcode.value; ls.set(wKey(wTab), wcode.value); wSyncGut();
+  if($("webAuto").checked){ clearTimeout(wAutoT); wAutoT = setTimeout(webRun, 900); }
+});
+const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+wcode.addEventListener("keydown", e => {
+  if(e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); webRun(); return; }
+  if(e.key === "Tab"){ e.preventDefault(); wcode.setRangeText("  ", wcode.selectionStart, wcode.selectionEnd, "end"); wcode.dispatchEvent(new Event("input")); }
+  if((e.key === "}" || e.key === "]" || e.key === ")") && wcode.selectionStart === wcode.selectionEnd){
+    const st = wcode.selectionStart, ls0 = wcode.value.lastIndexOf("\n", st - 1) + 1, head = wcode.value.slice(ls0, st);
+    if(/^ {2,}$/.test(head)){ e.preventDefault(); wcode.setRangeText(head.slice(2) + e.key, ls0, st, "end"); wcode.dispatchEvent(new Event("input")); }
+  }
+  if(e.key === "Enter" && !e.shiftKey && !e.isComposing){
+    const before = wcode.value.slice(0, wcode.selectionStart), line = before.slice(before.lastIndexOf("\n") + 1);
+    let ind = line.match(/^ */)[0];
+    const tag = line.match(/<([a-zA-Z][\w-]*)[^>]*>\s*$/);
+    if(/[{(\[]\s*$/.test(line) || (tag && !VOID.test(tag[1]) && !/\/>\s*$/.test(line) && !new RegExp("</" + tag[1] + ">", "i").test(line))) ind += "  ";
+    e.preventDefault(); wcode.setRangeText("\n" + ind, wcode.selectionStart, wcode.selectionEnd, "end"); wcode.dispatchEvent(new Event("input"));
+  }
+});
+$("webWipe").onclick = () => {
+  const b = $("webWipe");
+  if(b.dataset.arm !== "1"){ b.dataset.arm = "1"; b.textContent = `${WNAMES[wTab]} 칸을 지울까요?`; setTimeout(() => { b.dataset.arm = ""; b.textContent = "이 칸 지우기"; }, 2500); return; }
+  b.dataset.arm = ""; b.textContent = "이 칸 지우기"; wcode.value = ""; wcode.dispatchEvent(new Event("input")); wcode.focus();
+};
+$("webBig").onclick = () => { const big = $("webGrid").classList.toggle("big"); $("webBig").textContent = big ? "작게 보기" : "크게 보기"; if(big) $("webFrame").scrollIntoView({ behavior: "smooth", block: "start" }); };
+$("webClr").onclick = () => $("webCon").innerHTML = "";
+let wConN = 0;
+function wLog(kind, text){
+  const con = $("webCon");
+  if(wConN === 0) con.innerHTML = "";
+  if(++wConN > 500) return;
+  const span = document.createElement("span");
+  span.className = kind === "error" ? "e" : kind === "warn" || kind === "alert" ? "w" : kind === "sys" ? "sys" : "";
+  span.textContent = (kind === "alert" ? "[알림창] " : kind === "error" ? "오류: " : "") + text + "\n";
+  con.appendChild(span); con.scrollTop = 1e9;
+}
+addEventListener("message", e => {
+  const d = e.data;
+  if(!d || d.__web !== wToken || e.source !== $("webFrame").contentWindow) return;
+  let m = String(d.m ?? "").slice(0, 2000);
+  if(d.k === "error" && d.line){ const ln = d.line - wOffset; m += ln > 0 ? ` (JS ${ln}번째 줄)` : ""; }
+  wLog(d.k, m);
+});
+function webRun(){
+  wBuf[wTab] = wcode.value;
+  wToken = Math.random().toString(36).slice(2);
+  const shim = "(function(){var T=" + JSON.stringify(wToken) + ";function s(k,a,l){try{parent.postMessage({__web:T,k:k,line:l||0,m:Array.prototype.map.call(a,function(x){try{return x!==null&&typeof x==='object'?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(' ')},'*')}catch(e){}}" +
+    "['log','info','warn','error'].forEach(function(k){var o=console[k];console[k]=function(){s(k==='info'?'log':k,arguments);try{o.apply(console,arguments)}catch(e){}}});" +
+    "window.onerror=function(m,u,l){s('error',[m],l);return true};window.addEventListener('unhandledrejection',function(e){s('error',[String(e.reason)])});" +
+    "window.alert=function(m){s('alert',[m])};window.prompt=function(m,d){s('warn',['prompt()는 여기서 쓸 수 없어요. 대신 <input> 입력칸을 써 보세요.']);return d===undefined?null:String(d)};window.confirm=function(){s('warn',['confirm()은 여기서 쓸 수 없어요.']);return false};" +
+    "document.addEventListener('submit',function(e){e.preventDefault()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!/^#/.test(a.getAttribute('href'))){e.preventDefault();s('warn',['링크 이동은 결과 화면에서 막혀 있어요.'])}})})();";
+  const pre = '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<style>body{font-family:system-ui,sans-serif;margin:16px}</style>\n<style>\n' + (wBuf.css || "") + "\n</style>\n<script>" + shim + "<\/script>\n" + (wBuf.html || "") + "\n<script>\n";
+  wOffset = pre.split("\n").length - 1;
+  wConN = 0; $("webCon").innerHTML = '<span class="sys">실행했어요. console.log() 결과가 여기에 나와요.</span>';
+  $("webFrame").srcdoc = pre + (wBuf.js || "") + "\n<\/script>";
+}
+$("webRun").onclick = webRun;
+
 /* ================= 라우팅 ================= */
 let view = "home";
 function route(){
   const h = location.hash.slice(1) || "home";
-  view = h.startsWith("lesson-") ? "learn" : h === "lab" ? "lab" : h === "typing" ? "type" : h === "teacher" ? "teacher" : "home";
+  view = h.startsWith("lesson-") ? "learn" : h === "lab" ? "lab" : h === "typing" ? "type" : h === "teacher" ? "teacher" : h === "web" ? "web" : "home";
   document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== "v-" + view);
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === view));
   if(view !== "learn") curLesson = null;
@@ -1617,6 +1901,7 @@ function route(){
   if(view === "lab"){ openSnip(curSnip); scrollTo(0, 0); }
   if(view === "type"){ if(!T) startTyping(0); else tin.focus(); scrollTo(0, 0); }
   if(view === "teacher"){ renderTeacher(); scrollTo(0, 0); }
+  if(view === "web"){ webOpen(); scrollTo(0, 0); }
 }
 function refresh(){
   if(view === "home") renderHome();
